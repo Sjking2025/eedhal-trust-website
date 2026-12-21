@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Arogya Medical and Nutrition Camp illustration">
+  <defs>
+    <linearGradient id="bgMed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCECE6"/>
+      <stop offset="100%" stop-color="#DFF1E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgMed)"/>
+  <path d="M0 440 Q400 395 800 445 L800 600 L0 600 Z" fill="#82BC95"/>
+  <!-- Medical Tent -->
+  <path d="M160 240 L400 125 L640 240 Z" fill="#E76F51"/>
+  <rect x="190" y="240" width="420" height="220" fill="#FFFDF8" stroke="#2D5A42" stroke-width="4"/>
+  <!-- Red/Coral Medical Cross Badge -->
+  <circle cx="400" cy="215" r="46" fill="#FFFFFF" stroke="#E76F51" stroke-width="5"/>
+  <rect x="390" y="187" width="20" height="56" rx="5" fill="#E76F51"/>
+  <rect x="372" y="205" width="56" height="20" rx="5" fill="#E76F51"/>
+  <!-- Heartbeat Wave -->
+  <path d="M235 350 L315 350 L345 305 L380 390 L415 290 L448 365 L475 350 L565 350" fill="none" stroke="#2A9D8F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Care Kits -->
+  <rect x="245" y="405" width="90" height="55" rx="8" fill="#F4A261"/>
+  <rect x="465" y="405" width="90" height="55" rx="8" fill="#3B82F6"/>
+</svg>

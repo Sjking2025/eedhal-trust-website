@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sidhalamadaindha Kovilgal Meetka Temple Restoration illustration">
+  <defs>
+    <linearGradient id="bgKovil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCECE3"/>
+      <stop offset="100%" stop-color="#DFEFE4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgKovil)"/>
+  <circle cx="650" cy="110" r="75" fill="#FDE68A" opacity="0.8"/>
+  <path d="M0 465 Q400 430 800 470 L800 600 L0 600 Z" fill="#6AA881"/>
+
+  <!-- Stone Temple Structure -->
+  <rect x="200" y="315" width="400" height="170" rx="8" fill="#E8D3B3" stroke="#5C442B" stroke-width="4"/>
+  <polygon points="225,315 265,245 535,245 575,315" fill="#E08B63" stroke="#5C442B" stroke-width="4"/>
+  <polygon points="270,245 305,180 495,180 530,245" fill="#ECA77C" stroke="#5C442B" stroke-width="4"/>
+  <polygon points="315,180 345,122 455,122 485,180" fill="#F3BE92" stroke="#5C442B" stroke-width="4"/>
+  <rect x="350" y="96" width="100" height="26" rx="12" fill="#D95A3A" stroke="#5C442B" stroke-width="3"/>
+  <circle cx="372" cy="78" r="7" fill="#FBBF24"/><line x1="372" y1="96" x2="372" y2="85" stroke="#92400E" stroke-width="4"/>
+  <circle cx="400" cy="72" r="8" fill="#FBBF24"/><line x1="400" y1="96" x2="400" y2="80" stroke="#92400E" stroke-width="4"/>
+  <circle cx="428" cy="78" r="7" fill="#FBBF24"/><line x1="428" y1="96" x2="428" y2="85" stroke="#92400E" stroke-width="4"/>
+
+  <!-- Sanctum Arch & Glowing Lamp -->
+  <path d="M352 485 L352 380 Q400 345 448 380 L448 485 Z" fill="#6D4123" stroke="#472B17" stroke-width="4"/>
+  <ellipse cx="400" cy="442" rx="22" ry="8" fill="#F59E0B"/>
+  <path d="M400 398 Q414 422 400 438 Q386 422 400 398 Z" fill="#FDE047"/>
+
+  <!-- Restoration Scaffolding Accent -->
+  <line x1="168" y1="205" x2="168" y2="495" stroke="#2D5A42" stroke-width="7"/>
+  <line x1="208" y1="205" x2="208" y2="495" stroke="#2D5A42" stroke-width="7"/>
+  <line x1="158" y1="275" x2="218" y2="275" stroke="#2D5A42" stroke-width="6"/>
+  <line x1="158" y1="355" x2="218" y2="355" stroke="#2D5A42" stroke-width="6"/>
+  <line x1="158" y1="435" x2="218" y2="435" stroke="#2D5A42" stroke-width="6"/>
+</svg>

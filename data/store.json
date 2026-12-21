@@ -1,0 +1,168 @@
+{
+  "trust": {
+    "name": "Eedhal Trust",
+    "shortName": "ET",
+    "tagline": "Restoring Ancient Dilapidated Temples (Sidhalamadaindha Kovilgal Meetka) & Serving Daily Annadhanam to 100+ People.",
+    "registrationNote": "80G & 12A Tax-Exempt Registration Ready (Official Reg. No. To Be Supplied)",
+    "contactPhone": "+91 98XXX XXXXX (Official Number To Be Supplied)",
+    "whatsappNumber": "+91 98XXX XXXXX (To Be Supplied)",
+    "email": "contact@eedhaltrust-placeholder.org",
+    "address": "Eedhal Trust Office, Official Address To Be Supplied, Tamil Nadu, India",
+    "officeHours": "Mon – Sun, 7:00 AM – 8:00 PM IST (Daily Annadhanam & Kovil Seva)"
+  },
+  "bank": {
+    "accountName": "Eedhal Trust (Verify Official Title)",
+    "bankName": "[Bank Name To Be Supplied]",
+    "branch": "[Branch Name & City To Be Supplied]",
+    "accountNumber": "XXXX XXXX XXXX 0000 (To Be Supplied)",
+    "ifscCode": "XXXX0000000 (To Be Supplied)",
+    "accountType": "Current / Trust Savings Account",
+    "upiId": "eedhaltrust@upi (Official UPI ID To Be Supplied)",
+    "qrNote": "Sample Placeholder QR — Replace with Official Trust UPI QR Code before go-live",
+    "gatewayProvider": "Razorpay / Cashfree / Stripe Ready (Test Sandbox Mode)"
+  },
+  "activities": [
+    {
+      "id": "act-kovil",
+      "category": "Temple Restoration",
+      "colorTheme": "coral",
+      "icon": "landmark",
+      "image": "assets/images/temple-restoration.jpg",
+      "causeValue": "Sidhalamadaindha Kovilgal Meetka (Temple Restoration)",
+      "title": "Sidhalamadaindha Kovilgal Meetka (Ancient Temple Restoration)",
+      "summary": "Identifying neglected, dilapidated village temples and restoring stone sanctums, gopurams, mandapams, perimeter walls, and sacred Kumbabhishekam readiness.",
+      "beneficiaries": "Core Mission #1 • Heritage Preservation",
+      "status": "Active"
+    },
+    {
+      "id": "act-annadhanam",
+      "category": "Daily Annadhanam",
+      "colorTheme": "marigold",
+      "icon": "utensils",
+      "image": "assets/images/daily-annadhanam.jpg",
+      "causeValue": "Daily Annadhanam — Sponsor 100 People (1 Day)",
+      "title": "Daily Annadhanam — 100+ Peoples Every Day",
+      "summary": "Freshly cooked, nutritious, traditional midday meals served with dignity every single day to 100+ elders, devotees, daily-wage workers, and needy villagers.",
+      "beneficiaries": "100+ Meals Daily • 3,000+ Monthly",
+      "status": "Active"
+    },
+    {
+      "id": "act-deepam",
+      "category": "Nithya Pooja",
+      "colorTheme": "indigo",
+      "icon": "flame",
+      "image": "assets/images/nithya-deepam.jpg",
+      "causeValue": "Nithya Deepam & Sanctum Pooja Care",
+      "title": "Nithya Deepam & Sanctum Maintenance Seva",
+      "summary": "Supplying gingelly oil, wicks, pooja essentials, and monthly support for temple caretakers so revived temples stay illuminated daily.",
+      "beneficiaries": "Daily Lamp & Pooja Support",
+      "status": "Active"
+    },
+    {
+      "id": "act-uzhavara",
+      "category": "Volunteer Seva",
+      "colorTheme": "emerald",
+      "icon": "sparkles",
+      "image": "assets/images/hero-temple.jpg",
+      "causeValue": "General Trust Seva Fund",
+      "title": "Uzhavara Pani & Festival Special Annadhanam",
+      "summary": "Weekend volunteer temple-cleaning drives, shrub clearance around ancient shrines, and expanded Amavasai/Pournami community feeding.",
+      "beneficiaries": "Community Volunteer Network",
+      "status": "Active"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "type": "photo",
+      "category": "Temple Restoration",
+      "title": "Sidhalamadaindha Kovilgal — Heritage Restoration Concept",
+      "caption": "Sample Placeholder Visual — Replace with actual Before & After photographs of dilapidated temples restored by the Trust.",
+      "src": "assets/images/temple-restoration.jpg",
+      "date": "Sample Concept"
+    },
+    {
+      "id": "gal-2",
+      "type": "photo",
+      "category": "Annadhanam",
+      "title": "Daily Annadhanam — Serving 100+ People Every Day",
+      "caption": "Sample Placeholder Visual — Replace with actual photographs of daily 100-person Annadhanam preparation and serving.",
+      "src": "assets/images/daily-annadhanam.jpg",
+      "date": "Sample Concept"
+    },
+    {
+      "id": "gal-3",
+      "type": "photo",
+      "category": "Temple Restoration",
+      "title": "Village Temple Mandapam & Courtyard Revival",
+      "caption": "Sample Placeholder Visual — Replace with actual stonework, kalasam, and Kumbabhishekam photographs.",
+      "src": "assets/images/hero-temple.jpg",
+      "date": "Sample Concept"
+    },
+    {
+      "id": "gal-4",
+      "type": "photo",
+      "category": "Community",
+      "title": "Uzhavara Pani & Green Temple Campus Drive",
+      "caption": "Sample Placeholder Visual — Replace with actual volunteer seva and Nandavanam garden photographs.",
+      "src": "assets/images/nithya-deepam.jpg",
+      "date": "Sample Concept"
+    },
+    {
+      "id": "gal-5",
+      "type": "video",
+      "category": "Videos",
+      "title": "Temple Restoration Journey — Before & After Reel (Video Slot)",
+      "caption": "Video Gallery Slot — Supply MP4 file or YouTube embed link showing dilapidated temple restoration progress.",
+      "src": "assets/images/temple-restoration.jpg",
+      "videoUrl": "",
+      "duration": "02:45",
+      "date": "Video Slot Ready"
+    },
+    {
+      "id": "gal-6",
+      "type": "video",
+      "category": "Videos",
+      "title": "Daily 100-Person Annadhanam Seva Video (Video Slot)",
+      "caption": "Video Gallery Slot — Supports YouTube embeds or self-hosted MP4 reels of daily Annadhanam service.",
+      "src": "assets/images/daily-annadhanam.jpg",
+      "videoUrl": "",
+      "duration": "01:50",
+      "date": "Video Slot Ready"
+    }
+  ],
+  "autoReplyTemplates": {
+    "Temple Restoration Support (Kovil Meetpu)": "Vanakkam {name}, thank you for contacting Eedhal Trust regarding Sidhalamadaindha Kovilgal Meetka (Temple Restoration). Your enquiry (Ref: {ticketId}) has been logged. Our Trust coordinator will call you on {phone} within 4 business hours to share restoration details and temple photos.",
+    "Daily Annadhanam Sponsorship (100 People)": "Vanakkam {name}, thank you for coming forward to support Eedhal Trust's Daily Annadhanam for 100+ people (Ref: {ticketId}). Our Annadhanam coordinator will reach out on {phone} shortly to confirm your preferred date/memorial sponsorship and share receipts.",
+    "Donation & 80G Receipt": "Dear {name}, thank you for your generous enquiry to Eedhal Trust (Ref: {ticketId}) regarding Donations & 80G Tax Receipts. Our donor care desk will contact you on {phone} within 4 business hours.",
+    "Volunteer Seva (Uzhavara Pani) / General": "Vanakkam {name}, thank you for reaching out to Eedhal Trust (Ref: {ticketId}). Our volunteer & Uzhavara Pani coordinator will contact you on {phone} within 1 working day."
+  },
+  "enquiries": [
+    {
+      "id": "ENQ-2026-101",
+      "name": "Senthil Nathan",
+      "phone": "+91 98400 12345",
+      "email": "senthil.n@example.org",
+      "topic": "Daily Annadhanam Sponsorship (100 People)",
+      "message": "Would like to sponsor one full day of Annadhanam for 100 people on my parents' anniversary.",
+      "autoReplySent": "Vanakkam Senthil Nathan, thank you for coming forward to support Daily Annadhanam for 100+ people (Ref: ENQ-2026-101). Our Annadhanam coordinator will reach out on +91 98400 12345 shortly to confirm your preferred date/memorial sponsorship and share receipts.",
+      "status": "Open",
+      "createdAt": "2026-12-20T10:30:00.000Z"
+    }
+  ],
+  "donations": [
+    {
+      "id": "DON-2026-501",
+      "donorName": "Karthikeyan R.",
+      "email": "karthik@example.org",
+      "phone": "+91 98111 22334",
+      "amount": 3500,
+      "frequency": "One-Time",
+      "cause": "Daily Annadhanam — Sponsor 100 People (1 Day)",
+      "method": "UPI / Gateway Demo",
+      "receipt80G": true,
+      "status": "Verified (Demo)",
+      "createdAt": "2026-12-19T14:15:00.000Z"
+    }
+  ]
+}

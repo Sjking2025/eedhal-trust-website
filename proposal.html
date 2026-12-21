@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Design Concept, Quotation &amp; Hosting Proposal — Eedhal Trust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .swatch {
+      border-radius: 12px;
+      padding: 0.85rem;
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    @media (max-width: 720px) {
+      .swatch-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">ET</div>
+        <div class="brand-text">
+          <strong>Eedhal Trust — Website Proposal</strong>
+          <span>Design Concept, Quotation, Hosting &amp; Maintenance</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">&larr; Back to Homepage</a>
+        <button onclick="window.print()" class="btn btn-green btn-sm no-print">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card-panel" style="margin-bottom:2rem;">
+        <span class="badge badge-green">1. Homepage Design Concept &amp; Palette</span>
+        <h1 style="margin:0.65rem 0 0.75rem;">Visual Identity &amp; User Experience Architecture</h1>
+        <p style="color:var(--text-muted);">
+          Tailored specifically for our two flagship missions — <strong>1. Sidhalamadaindha Kovilgal Meetka (Udhavi Korum Trust)</strong> and <strong>2. Daily Annadhanam for 100+ Peoples</strong>. The website uses a soothing <strong>Mild French Green</strong> base palette to convey serenity, heritage, and transparency, paired with vibrant temple-coral and warm-gold accents.
+        </p>
+
+        <div class="swatch-row">
+          <div class="swatch" style="background:#E6F1E8; color:#153525;">French Green Base<br/>#E6F1E8</div>
+          <div class="swatch" style="background:#25583F; color:#fff;">Deep Forest Text<br/>#25583F</div>
+          <div class="swatch" style="background:#E76F51; color:#fff;">Coral Action CTA<br/>#E76F51</div>
+          <div class="swatch" style="background:#3B6FD8; color:#fff;">Education Indigo<br/>#3B6FD8</div>
+          <div class="swatch" style="background:#FEF4DB; color:#734B00;">Warm Marigold<br/>#FEF4DB</div>
+        </div>
+
+        <ul style="margin-top:1.25rem; color:var(--text-main);">
+          <li><strong>Above-the-Fold Focus:</strong> Highlights both <em>Sidhalamadaindha Kovilgal Meetka</em> (temple restoration) and <em>Daily Annadhanam for 100 Peoples</em> with direct Donation &amp; Enquiry CTAs.</li>
+          <li><strong>Dedicated Cause Presets &amp; Before/After Gallery:</strong> Supporters can sponsor 1 full day of Annadhanam (100 people) or contribute toward ancient temple renovation, and view Before/After restoration photos &amp; videos.</li>
+          <li><strong>Mobile-Friendly Design:</strong> Single-column responsive stacking, collapsible hamburger drawer, touch-friendly payment buttons, and sticky bottom Donate/Enquire bar.</li>
+        </ul>
+      </div>
+
+      <!-- 2. Development Quotation -->
+      <div class="card-panel" style="margin-bottom:2rem;">
+        <span class="badge badge-indigo">2. Development Quotation (Itemized Scope)</span>
+        <h2 style="margin:0.65rem 0;">Estimated Build Investment &amp; Timeline (3 – 4 Weeks)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Scope &amp; Deliverables</th>
+                <th>Timeline</th>
+                <th>Estimated Cost (INR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>UI/UX &amp; Homepage Design</strong></td>
+                <td>Mild French green design system, colourful sections, responsive mobile &amp; tablet breakpoints, SEO meta tags</td>
+                <td>Week 1</td>
+                <td>&#8377;12,000</td>
+              </tr>
+              <tr>
+                <td><strong>Trust Activities, Photo &amp; Video Gallery</strong></td>
+                <td>Before/After Temple Restoration showcase, Daily 100-People Annadhanam gallery, category filters, lightbox &amp; YouTube/MP4 video player</td>
+                <td>Week 1 – 2</td>
+                <td>&#8377;10,000</td>
+              </tr>
+              <tr>
+                <td><strong>Payment Gateway, Bank &amp; UPI QR</strong></td>
+                <td>Razorpay / Cashfree / Stripe live checkout, HMAC webhook verification, 80G receipt email automation, copyable bank &amp; UPI QR module</td>
+                <td>Week 2 – 3</td>
+                <td>&#8377;15,000</td>
+              </tr>
+              <tr>
+                <td><strong>Donor Helpline &amp; Automated Enquiry Replies</strong></td>
+                <td>Enquiry form with ticket ID generation, instant Email auto-responder + WhatsApp Business API / SMS webhook integration</td>
+                <td>Week 3</td>
+                <td>&#8377;8,000</td>
+              </tr>
+              <tr>
+                <td><strong>Website Administration Portal (CMS)</strong></td>
+                <td>Secure admin login to update photos, videos, activities, contact number, bank/UPI details, auto-reply templates &amp; view donations</td>
+                <td>Week 3 – 4</td>
+                <td>&#8377;10,000</td>
+              </tr>
+              <tr style="background:var(--french-green-50);">
+                <td colspan="2"><strong>Total One-Time Website Development Cost</strong></td>
+                <td><strong>3 – 4 Weeks</strong></td>
+                <td><strong>&#8377;55,000</strong><br/><small>(Range: &#8377;45k – &#8377;65k based on custom video/80G PDF needs)</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Hosting & Maintenance -->
+      <div class="proposal-grid" style="margin-bottom:2rem;">
+        <div class="proposal-card">
+          <span class="badge badge-amber">3. Hosting &amp; Domain Requirements</span>
+          <h3 style="margin-top:0.75rem;">Infrastructure Stack</h3>
+          <ul style="padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><strong>Domain:</strong> <code>.org</code> or <code>.org.in</code> (~&#8377;1,000 – &#8377;1,400/yr)</li>
+            <li><strong>SSL Certificate:</strong> Auto-renewed HTTPS (Let's Encrypt / Cloudflare Free)</li>
+            <li><strong>App &amp; DB Hosting:</strong> Managed Cloud VPS / Render / Railway / Hostinger Cloud (~&#8377;3,500 – &#8377;7,500/yr)</li>
+            <li><strong>Email / WhatsApp API:</strong> Transactional SMTP (Brevo/Resend) + optional WhatsApp Cloud API</li>
+          </ul>
+        </div>
+
+        <div class="proposal-card">
+          <span class="badge badge-coral">4. Maintenance &amp; Support (AMC)</span>
+          <h3 style="margin-top:0.75rem;">Ongoing Care Plan</h3>
+          <ul style="padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><strong>Monthly Retainer:</strong> &#8377;2,500/mo or &#8377;24,000/yr</li>
+            <li><strong>Security &amp; Uptime:</strong> SSL, dependency &amp; gateway webhook health monitoring</li>
+            <li><strong>Automated Backups:</strong> Weekly database + media snapshots</li>
+            <li><strong>Content Assistance:</strong> Uploading new event photos, videos &amp; seasonal campaigns</li>
+          </ul>
+        </div>
+
+        <div class="proposal-card" id="checklist">
+          <span class="badge badge-indigo">5. Client Pre-Development Inputs</span>
+          <h3 style="margin-top:0.75rem;">Required Before Build</h3>
+          <ul style="padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li>Actual Temple Restoration (Before/After) &amp; Daily 100-People Annadhanam photos &amp; videos</li>
+            <li>Official Donor Contact Number &amp; WhatsApp Desk number</li>
+            <li>Official Bank Account details (Name, Bank, Branch, A/C No, IFSC)</li>
+            <li>Official UPI ID &amp; high-resolution UPI QR Code image</li>
+            <li>Trust Deed, PAN, 80G/12A &amp; authorized signatory KYC for Payment Gateway</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

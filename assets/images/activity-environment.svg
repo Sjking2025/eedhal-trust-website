@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Haritha Gramam Environment and Community Drive illustration">
+  <defs>
+    <linearGradient id="bgEnv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DDF1E4"/>
+      <stop offset="100%" stop-color="#F7EBC8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgEnv)"/>
+  <circle cx="170" cy="125" r="54" fill="#F6C86E"/>
+  <path d="M0 430 Q260 365 530 420 T800 390 L800 600 L0 600 Z" fill="#5FA379"/>
+  <path d="M0 475 Q350 435 800 480 L800 600 L0 600 Z" fill="#3C7D57"/>
+  <!-- Central Giant Sapling -->
+  <path d="M400 470 Q404 340 400 220" stroke="#5B3E2B" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M400 315 Q320 265 275 280 Q325 340 400 335 Z" fill="#2E8B57"/>
+  <path d="M400 275 Q485 220 535 235 Q485 300 400 295 Z" fill="#3CB371"/>
+  <path d="M400 220 Q365 140 400 105 Q438 140 400 220 Z" fill="#4ADE80"/>
+  <!-- Community Hands / Heart Accent -->
+  <circle cx="245" cy="430" r="24" fill="#E76F51"/>
+  <circle cx="555" cy="430" r="24" fill="#F4A261"/>
+  <circle cx="400" cy="495" r="26" fill="#FDE68A"/>
+</svg>
