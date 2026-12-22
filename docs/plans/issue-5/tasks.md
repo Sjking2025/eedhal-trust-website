@@ -13,22 +13,21 @@
 **depends_on: none**
 
 #### Task 1.1: Create job queue types, Drizzle schema, and PostgreSQL DDL (`src/db/jobQueue*.ts`)
-- [ ] Create `src/db/jobQueueTypes.ts` with `JobStatus`, `DeadLetterResolutionStatus`, `BackgroundJobRecord`, `DeadLetterJobRecord`, `EnqueueJobInput`, `QueueDepthMetrics`, and `JobQueueValidationError`
-- [ ] Create `src/db/jobQueueSchema.ts` defining `backgroundJobs` and `deadLetterJobs` in `ledgerSchema` (`pgSchema('ledger')`) with check constraints and indexes
-- [ ] Create `src/db/jobQueueSql.ts` exporting `UP_JOB_QUEUE_STATEMENTS` and `DOWN_JOB_QUEUE_STATEMENTS`
+- [x] Create `src/db/jobQueueTypes.ts` with `JobStatus`, `DeadLetterResolutionStatus`, `BackgroundJobRecord`, `DeadLetterJobRecord`, `EnqueueJobInput`, `QueueDepthMetrics`, and `JobQueueValidationError`
+- [x] Create `src/db/jobQueueSchema.ts` defining `backgroundJobs` and `deadLetterJobs` in `ledgerSchema` (`pgSchema('ledger')`) with check constraints and indexes
+- [x] Create `src/db/jobQueueSql.ts` exporting `UP_JOB_QUEUE_STATEMENTS` and `DOWN_JOB_QUEUE_STATEMENTS`
 - **Reference:** REQ-1
 - **Files:** `src/db/jobQueueTypes.ts`, `src/db/jobQueueSchema.ts`, `src/db/jobQueueSql.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Implement retry policy (`1m`, `5m`, `30m`, `6h`) and queue metrics formatter (`src/worker/retryPolicy.ts`, `src/worker/metrics.ts`)
-- [ ] Create `src/worker/retryPolicy.ts` exporting `DEFAULT_BACKOFF_SCHEDULE_MS` (`[60_000, 300_000, 1_800_000, 21_600_000]`), `DEFAULT_MAX_ATTEMPTS` (`5`), `normalizeBackoffSchedule`, `computeNextRetryDelayMs`, `evaluateJobFailure`, and `sanitizeJobError`
-- [ ] Create `src/worker/metrics.ts` exporting `WorkerRuntimeSnapshot`, `CombinedWorkerHealth`, `buildWorkerHealthPayload`, and `formatPrometheusWorkerMetrics`
-- [ ] Install `tsx` (`npm install tsx`) if needed for standalone worker CLI script `"worker": "tsx src/worker/index.ts"`
+- [x] Create `src/worker/retryPolicy.ts` exporting `DEFAULT_BACKOFF_SCHEDULE_MS` (`[60_000, 300_000, 1_800_000, 21_600_000]`), `DEFAULT_MAX_ATTEMPTS` (`5`), `normalizeBackoffSchedule`, `computeNextRetryDelayMs`, `evaluateJobFailure`, and `sanitizeJobError`
+- [x] Create `src/worker/metrics.ts` exporting `WorkerRuntimeSnapshot`, `CombinedWorkerHealth`, `buildWorkerHealthPayload`, and `formatPrometheusWorkerMetrics`
 - **Reference:** REQ-4, REQ-6, NFR-3
-- **Files:** `src/worker/retryPolicy.ts`, `src/worker/metrics.ts`, `package.json`, `package-lock.json`
+- **Files:** `src/worker/retryPolicy.ts`, `src/worker/metrics.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -70,8 +69,9 @@
 #### Task 3.2: Create standalone worker CLI entrypoint & barrel exports (`src/worker/index.ts`, `src/worker/exports.ts`)
 - [ ] Create `src/worker/exports.ts` exporting public queue, retry, metrics, worker, and handler APIs
 - [ ] Create `src/worker/index.ts` configuring `pg.Pool` via `assertDatabaseUrlConfigured`, registering baseline job handlers, binding `SIGTERM`/`SIGINT` graceful shutdown handlers, starting `BackgroundWorker` + health server when invoked directly, and exposing `createWorkerPool`
+- [ ] Install `tsx` (`npm install tsx`) and add `"worker": "tsx src/worker/index.ts"` script to `package.json`
 - **Reference:** REQ-6, REQ-7, NFR-2
-- **Files:** `src/worker/exports.ts`, `src/worker/index.ts`
+- **Files:** `src/worker/exports.ts`, `src/worker/index.ts`, `package.json`, `package-lock.json`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` exit `0`
 - **Status:** pending
 
