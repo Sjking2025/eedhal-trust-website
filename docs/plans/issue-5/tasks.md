@@ -60,11 +60,11 @@
 **depends_on: Group 2**
 
 #### Task 3.1: Implement `BackgroundWorker` in `src/worker/backgroundWorker.ts`
-- [ ] Implement `BackgroundWorker` class supporting handler registration (`registerHandler`), concurrent polling (`pollOnce`, `start`, `stop`), in-flight tracking without dropping active jobs on `SIGTERM`, idle health snapshot (`getSnapshot`), and optional HTTP `/health` & `/metrics` listener (`createWorkerHttpServer`)
+- [x] Implement `BackgroundWorker` class supporting handler registration (`registerHandler`), concurrent polling (`pollOnce`, `start`, `stop`), in-flight tracking without dropping active jobs on `SIGTERM`, idle health snapshot (`getSnapshot`), and optional HTTP `/health` & `/metrics` listener (`createWorkerHttpServer`)
 - **Reference:** REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7
 - **Files:** `src/worker/backgroundWorker.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 3.2: Create standalone worker CLI entrypoint & barrel exports (`src/worker/index.ts`, `src/worker/exports.ts`)
 - [ ] Create `src/worker/exports.ts` exporting public queue, retry, metrics, worker, and handler APIs
