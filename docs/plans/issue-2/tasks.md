@@ -28,11 +28,11 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 - **Status:** done
 
 #### Task 1.2: Document optional `TEST_DATABASE_URL` in `.env.example`
-- [ ] Append commented `TEST_DATABASE_URL` documentation to `.env.example` for running live PostgreSQL migration and immutability trigger tests without polluting dev/prod databases
+- [x] Append commented `TEST_DATABASE_URL` documentation to `.env.example` for running live PostgreSQL migration and immutability trigger tests without polluting dev/prod databases
 - **Reference:** REQ-8
 - **Files:** `.env.example`
 - **Verification:** `node -e "const fs=require('fs'); if(!fs.readFileSync('.env.example','utf8').includes('TEST_DATABASE_URL')) process.exit(1)"` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
