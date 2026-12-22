@@ -42,19 +42,19 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 **depends_on: Group 1**
 
 #### Task 2.1: Define `ledger` schema Drizzle tables in `src/db/ledgerSchema.ts`
-- [ ] Create `src/db/ledgerSchema.ts` defining `ledgerSchema = pgSchema('ledger')` and tables `ledgerAccounts` (`ledger_accounts`), `ledgerEntries` (`ledger_entries`), `preArnPool` (`pre_arn_pool`), and `auditLogs` (`audit_logs`)
-- [ ] Use `bigint({ mode: 'bigint' })` for `amount_paise` with `check('chk_ledger_entries_positive_paise', sql`amount_paise > 0`)`, `currency` (`varchar(3)`), `fund_domain` checks, and `registerLedgerSchema` hook compatible with `PostgresSchemaHook`
+- [x] Create `src/db/ledgerSchema.ts` defining `ledgerSchema = pgSchema('ledger')` and tables `ledgerAccounts` (`ledger_accounts`), `ledgerEntries` (`ledger_entries`), `preArnPool` (`pre_arn_pool`), and `auditLogs` (`audit_logs`)
+- [x] Use `bigint({ mode: 'bigint' })` for `amount_paise` with `check('chk_ledger_entries_positive_paise', sql`amount_paise > 0`)`, `currency` (`varchar(3)`), `fund_domain` checks, and `registerLedgerSchema` hook compatible with `PostgresSchemaHook`
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-4, REQ-6, Design Decision 2, Design Decision 3
 - **Files:** `src/db/ledgerSchema.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Define integer-paise domain types & invariants in `src/db/ledgerTypes.ts`
-- [ ] Create `src/db/ledgerTypes.ts` exporting `FundDomain`, `AccountKind`, `EntrySide`, `PreArnStatus`, `BalancedJournalPairInput`, `PostedJournalPair`, `LedgerValidationError`, `assertPositivePaise(value)`, and `assertIsoCurrency(code)`
+- [x] Create `src/db/ledgerTypes.ts` exporting `FundDomain`, `AccountKind`, `EntrySide`, `PreArnStatus`, `BalancedJournalPairInput`, `PostedJournalPair`, `LedgerValidationError`, `assertPositivePaise(value)`, and `assertIsoCurrency(code)`
 - **Reference:** REQ-2, REQ-3, REQ-4, REQ-7
 - **Files:** `src/db/ledgerTypes.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -64,18 +64,18 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 **depends_on: Group 1**
 
 #### Task 3.1: Author deterministic SQL DDL and immutability triggers in `src/db/ledgerSql.ts`
-- [ ] Create `src/db/ledgerSql.ts` exporting `UP_LEDGER_STATEMENTS` and `DOWN_LEDGER_STATEMENTS` covering `CREATE SCHEMA IF NOT EXISTS ledger`, all 4 tables, `CHECK` constraints (`amount_paise > 0`, valid enums, 3-char uppercase currency), indexes, `ledger.prevent_immutable_mutation()` PL/pgSQL function, and `BEFORE UPDATE OR DELETE` triggers on `ledger.ledger_entries` and `ledger.audit_logs`
+- [x] Create `src/db/ledgerSql.ts` exporting `UP_LEDGER_STATEMENTS` and `DOWN_LEDGER_STATEMENTS` covering `CREATE SCHEMA IF NOT EXISTS ledger`, all 4 tables, `CHECK` constraints (`amount_paise > 0`, valid enums, 3-char uppercase currency), indexes, `ledger.prevent_immutable_mutation()` PL/pgSQL function, and `BEFORE UPDATE OR DELETE` triggers on `ledger.ledger_entries` and `ledger.audit_logs`
 - **Reference:** REQ-1, REQ-2, REQ-4, REQ-5, REQ-6, Design Decision 3
 - **Files:** `src/db/ledgerSql.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 3.2: Create idempotent SQL migration executor in `src/db/migrateLedger.ts`
-- [ ] Create `src/db/migrateLedger.ts` exporting `runSqlStatements(executor, statements)`, `migrateLedgerUp(executor)`, and `migrateLedgerDown(executor)` accepting a minimal parameterized `SqlExecutor` interface compatible with `pg` `Pool`/`PoolClient` and Payload `db.execute`
+- [x] Create `src/db/migrateLedger.ts` exporting `runSqlStatements(executor, statements)`, `migrateLedgerUp(executor)`, and `migrateLedgerDown(executor)` accepting a minimal parameterized `SqlExecutor` interface compatible with `pg` `Pool`/`PoolClient` and Payload `db.execute`
 - **Reference:** REQ-7
 - **Files:** `src/db/migrateLedger.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
