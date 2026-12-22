@@ -28,11 +28,11 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 - **Status:** done
 
 #### Task 1.2: Document India S3 environment variables in `.env.example`
-- [ ] Append `S3_REGION`, `S3_ENDPOINT`, `S3_PUBLIC_BUCKET`, `S3_PRIVATE_BUCKET`, `S3_PUBLIC_BASE_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and optional `TEST_S3_ENDPOINT` placeholders to `.env.example`
+- [x] Append `S3_REGION`, `S3_ENDPOINT`, `S3_PUBLIC_BUCKET`, `S3_PRIVATE_BUCKET`, `S3_PUBLIC_BASE_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and optional `TEST_S3_ENDPOINT` placeholders to `.env.example`
 - **Reference:** REQ-1, REQ-7, REQ-8
 - **Files:** `.env.example`
 - **Verification:** `node -e "const fs=require('fs'); const s=fs.readFileSync('.env.example','utf8'); ['S3_REGION','S3_PUBLIC_BUCKET','S3_PRIVATE_BUCKET'].forEach(k=>{if(!s.includes(k)) process.exit(1)})"` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
