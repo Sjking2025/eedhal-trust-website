@@ -106,21 +106,21 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS �
 **depends_on: Group 4**
 
 #### Task 5.1: Run full typecheck, lint, build, and test suite
-- [ ] Run `npx tsc --noEmit`
-- [ ] Run `{config.stack.lint_cmd}`
-- [ ] Run `{config.stack.build_cmd}`
-- [ ] Run `{config.stack.test_cmd}` and confirm all unit/integration tests pass
+- [x] Run `npx tsc --noEmit`
+- [x] Run `{config.stack.lint_cmd}`
+- [x] Run `{config.stack.build_cmd}`
+- [x] Run `{config.stack.test_cmd}` and confirm all unit/integration tests pass
 - **Reference:** REQ-8
 - **Files:** none (verification only)
-- **Verification:** All four commands exit `0` with zero errors
-- **Status:** pending
+- **Verification:** All four commands exit `0` with zero errors (`vitest run`: 6 files, 49 tests passed)
+- **Status:** done
 
 #### Task 5.2: Run conditional live PG `ledger.audit_logs` write check (when `TEST_DATABASE_URL` available)
-- [ ] Execute live `audit_logs` insert & immutability check if `TEST_DATABASE_URL` is configured, or document clean gated skip when unset
+- [x] Execute live `audit_logs` insert & immutability check if `TEST_DATABASE_URL` is configured, or document clean gated skip when unset (`TEST_DATABASE_URL` unset in this environment; unit/mocked audit tests pass cleanly)
 - **Reference:** REQ-5, REQ-8
 - **Files:** none (verification only)
 - **Verification:** Captured test output confirming live PG check or gated skip with all unit tests passing
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -137,11 +137,11 @@ Group 2 (5-Role RBAC & Audit Logger, parallel: true) ──┘           ↓
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `{config.stack.build_cmd}` — zero errors
-- [ ] `{config.stack.lint_cmd}` — zero errors
-- [ ] `{config.stack.test_cmd}` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-4/requirements.md` addressed
+- [x] All tasks marked `Status: done`
+- [x] `{config.stack.build_cmd}` — zero errors
+- [x] `{config.stack.lint_cmd}` — zero errors
+- [x] `{config.stack.test_cmd}` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-4/requirements.md` addressed
 
 ## Deviations
 
