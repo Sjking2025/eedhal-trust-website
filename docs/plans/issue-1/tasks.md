@@ -20,12 +20,12 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 **depends_on: none**
 
 #### Task 1.1: Archive static prototype files to `legacy/` and update `.gitignore`
-- [ ] Move prototype files (`index.html`, `admin.html`, `proposal.html`, `app.js`, `admin.js`, `server.js`, `styles.css`, `data/store.json`) into `legacy/` using `git mv`, keeping `assets/` untouched at root
-- [ ] Update `.gitignore` to exclude `node_modules/`, `.next/`, `out/`, `coverage/`, `.env`, `.env.*.local`, `*.log`, `.DS_Store`, `Thumbs.db`
+- [x] Move prototype files (`index.html`, `admin.html`, `proposal.html`, `app.js`, `admin.js`, `server.js`, `styles.css`, `data/store.json`) into `legacy/` using `git mv`, keeping `assets/` untouched at root
+- [x] Update `.gitignore` to exclude `node_modules/`, `.next/`, `out/`, `coverage/`, `.env`, `.env.*.local`, `*.log`, `.DS_Store`, `Thumbs.db`
 - **Reference:** REQ-7, REQ-8, Design Decision 3
 - **Files:** `.gitignore`, `legacy/*`
-- **Verification:** `node -e "const fs=require('fs'); if(!fs.existsSync('assets/images/hero-temple.jpg')||!fs.existsSync('legacy/server.js')) process.exit(1)"` exits `0`; `git check-ignore .env .next node_modules coverage` lists all four paths
-- **Status:** pending
+- **Verification:** `node -e "const fs=require('fs'); if(!fs.existsSync('assets/images/hero-temple.jpg')||!fs.existsSync('legacy/server.js')) process.exit(1)"` exits `0`; `git check-ignore .env .next/ node_modules/ coverage/` lists all four paths
+- **Status:** done
 
 #### Task 1.2: Document environment contract in `.env.example`
 - [ ] Create `.env.example` documenting `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `NODE_ENV` with placeholder examples and zero real credentials
