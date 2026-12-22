@@ -73,13 +73,13 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 **depends_on: Group 2**
 
 #### Task 3.1: Implement runtime environment validation in `src/lib/env.ts`
-- [ ] Create `src/lib/env.ts` exporting `ServerEnv`, `MissingEnvError`, `validateServerEnv(source?)`, and `assertDatabaseUrlConfigured()`
-- [ ] Ensure missing or empty `DATABASE_URL` or `PAYLOAD_SECRET` throws `MissingEnvError` listing the missing key name(s) without ever interpolating secret values
-- [ ] Ensure `validateServerEnv()` validates `DATABASE_URL` starts with `postgres://` or `postgresql://` when provided, and defaults `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000`) and `NODE_ENV` (`development`)
+- [x] Create `src/lib/env.ts` exporting `ServerEnv`, `MissingEnvError`, `validateServerEnv(source?)`, and `assertDatabaseUrlConfigured()`
+- [x] Ensure missing or empty `DATABASE_URL` or `PAYLOAD_SECRET` throws `MissingEnvError` listing the missing key name(s) without ever interpolating secret values
+- [x] Ensure `validateServerEnv()` validates `DATABASE_URL` starts with `postgres://` or `postgresql://` when provided, and defaults `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000`) and `NODE_ENV` (`development`)
 - **Reference:** REQ-5, REQ-6, Design Decision 2
 - **Files:** `src/lib/env.ts`
 - **Verification:** `npx tsc --noEmit` passes and unit tests in `dev-test`/`dev-implement` validate missing `DATABASE_URL` error formatting
-- **Status:** pending
+- **Status:** done
 
 #### Task 3.2: Create `src/collections/Users.ts`, `src/payload.config.ts`, and `src/payload-types.ts`
 - [ ] Create `src/collections/Users.ts` with `slug: 'users'`, `auth: true`, `admin: { useAsTitle: 'email' }`, and minimal `name` text field
