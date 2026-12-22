@@ -85,11 +85,11 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS Â
 **depends_on: Group 3**
 
 #### Task 4.1: Implement `src/auth/staffSessionAdapter.ts` request session resolver
-- [ ] Create `src/auth/staffSessionAdapter.ts` exporting `resolveStaffSessionFromRequest(req, verifier?)` and `createAuditPoolExecutor()` (lazy `pg.Pool` wrapper using `DATABASE_URL` when available)
+- [x] Create `src/auth/staffSessionAdapter.ts` exporting `resolveStaffSessionFromRequest(req, verifier?)` and `createAuditPoolExecutor()` (lazy `pg.Pool` wrapper using `DATABASE_URL` when available)
 - **Reference:** REQ-2, REQ-5, REQ-6
 - **Files:** `src/auth/staffSessionAdapter.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 4.2: Implement `POST /api/staff/unmask-pan` route handler in `src/app/api/staff/unmask-pan/route.ts`
 - [ ] Create `src/app/api/staff/unmask-pan/route.ts` exporting `handleUnmaskPanPost(request, deps)` and `POST(request)` enforcing active MFA session, `pan_unmask` permission, non-empty `reason` (`>= 5` chars), HTTP `403` on violations, and `PAN_UNMASK` audit logging before returning
