@@ -85,11 +85,11 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 **depends_on: Group 2, Group 3**
 
 #### Task 4.1: Implement `postBalancedJournalPair` service in `src/db/ledgerService.ts`
-- [ ] Create `src/db/ledgerService.ts` validating `debitAccountId !== creditAccountId`, `assertPositivePaise(amountPaise)`, `assertIsoCurrency(currency)`, and matching `fundDomain` + `currency` across debit/credit accounts before inserting the balanced `DEBIT`/`CREDIT` pair inside a transaction
+- [x] Create `src/db/ledgerService.ts` validating `debitAccountId !== creditAccountId`, `assertPositivePaise(amountPaise)`, `assertIsoCurrency(currency)`, and matching `fundDomain` + `currency` across debit/credit accounts before inserting the balanced `DEBIT`/`CREDIT` pair inside a transaction
 - **Reference:** REQ-2, REQ-3, REQ-4, REQ-7
 - **Files:** `src/db/ledgerService.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 4.2: Create Payload migration and wire `postgresAdapter` in `src/payload.config.ts`
 - [ ] Create `src/migrations/20261222_000001_ledger_isolation.ts` (`up` / `down` using `MigrateUpArgs` / `MigrateDownArgs` and `sql.raw` / `migrateLedgerUp` & `migrateLedgerDown`) and `src/migrations/index.ts`
