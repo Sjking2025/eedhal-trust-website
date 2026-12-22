@@ -44,15 +44,15 @@
 - **Status:** done
 
 #### Task 2.2: Implement `SiteHeader`, `VisitMapNav`, `GateClip`, and `TourStopSection` components (`src/components/tour/*`)
-- [ ] Create `src/components/tour/SiteHeader.tsx` with trust name, Visit Map anchor, `tel:` link, `Give` CTA (`/give`), and `/admin` / `/api/health` links
-- [ ] Create `src/components/tour/VisitMapNav.tsx` using accessible `<details>` + `<nav aria-label="Visit Map">` listing published stops `1..N` with `/#{slug}` and `/visit/{slug}` links
-- [ ] Create `src/components/tour/GateClip.tsx` (`'use client'`) rendering `muted`, `playsInline`, `<= 8s` video with `IntersectionObserver` off-screen pause, `prefers-reduced-motion` static fallback, and `<noscript>` `<img>`
-- [ ] Create `src/components/tour/TourStopSection.tsx` rendering complete no-JS-readable HTML sections (*Place before claim* + fallback still + stop navigation)
-- [ ] Create `src/components/tour/SiteFooter.tsx` shared footer
+- [x] Create `src/components/tour/SiteHeader.tsx` with trust name, Visit Map anchor, `tel:` link, `Give` CTA (`/give`), and `/admin` / `/api/health` links
+- [x] Create `src/components/tour/VisitMapNav.tsx` using accessible `<details>` + `<nav aria-label="Visit Map">` listing published stops `1..N` with `/#{slug}` and `/visit/{slug}` links
+- [x] Create `src/components/tour/GateClip.tsx` (`'use client'`) rendering `muted`, `playsInline`, `<= 8s` video with `IntersectionObserver` off-screen pause, `prefers-reduced-motion` static fallback, and `<noscript>` `<img>`
+- [x] Create `src/components/tour/TourStopSection.tsx` rendering complete no-JS-readable HTML sections (*Place before claim* + fallback still + stop navigation)
+- [x] Create `src/components/tour/SiteFooter.tsx` shared footer
 - **Reference:** REQ-1, REQ-3, REQ-4, REQ-5
 - **Files:** `src/components/tour/SiteHeader.tsx`, `src/components/tour/VisitMapNav.tsx`, `src/components/tour/GateClip.tsx`, `src/components/tour/TourStopSection.tsx`, `src/components/tour/SiteFooter.tsx`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
