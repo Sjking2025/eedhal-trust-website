@@ -37,13 +37,13 @@
 **depends_on: Group 1**
 
 #### Task 2.1: Wire job queue migration and register tables in `ledgerSchema`
-- [ ] Create `src/db/migrateJobQueue.ts` exporting `migrateJobQueueUp` and `migrateJobQueueDown`
-- [ ] Create `src/migrations/20261222_000002_background_job_queue.ts` and register it in `src/migrations/index.ts`
-- [ ] Re-export `backgroundJobs` and `deadLetterJobs` in `src/db/ledgerSchema.ts` inside `ledgerTables` so `registerLedgerSchema` registers them into Payload's Drizzle schema
+- [x] Create `src/db/migrateJobQueue.ts` exporting `migrateJobQueueUp` and `migrateJobQueueDown`
+- [x] Create `src/migrations/20261222_000002_background_job_queue.ts` and register it in `src/migrations/index.ts`
+- [x] Re-export `backgroundJobs` and `deadLetterJobs` in `src/db/ledgerSchema.ts` inside `ledgerTables` (shared `ledgerNamespace.ts` prevents circular imports) so `registerLedgerSchema` registers them into Payload's Drizzle schema
 - **Reference:** REQ-1
-- **Files:** `src/db/migrateJobQueue.ts`, `src/migrations/20261222_000002_background_job_queue.ts`, `src/migrations/index.ts`, `src/db/ledgerSchema.ts`
+- **Files:** `src/db/ledgerNamespace.ts`, `src/db/jobQueueSchema.ts`, `src/db/migrateJobQueue.ts`, `src/migrations/20261222_000002_background_job_queue.ts`, `src/migrations/index.ts`, `src/db/ledgerSchema.ts`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm test` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Implement `src/worker/jobQueueService.ts`
 - [ ] Implement `enqueueJob`, `claimNextJob` (atomic CTE using `FOR UPDATE SKIP LOCKED LIMIT 1`), `completeJob`, `failOrDeadLetterJob` (retry vs atomic dead-letter upsert into `ledger.dead_letter_jobs`), `getQueueDepthMetrics`, `listDeadLetterJobs`, `requeueDeadLetterJob`, and `dismissDeadLetterJob`

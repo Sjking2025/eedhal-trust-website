@@ -13,7 +13,7 @@ import type {
   DeadLetterResolutionStatus,
   JobStatus,
 } from './jobQueueTypes';
-import { ledgerSchema } from './ledgerSchema';
+import { ledgerSchema } from './ledgerNamespace';
 
 export const backgroundJobs = ledgerSchema.table(
   'background_jobs',
