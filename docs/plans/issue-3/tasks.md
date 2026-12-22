@@ -91,11 +91,11 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 - **Status:** done
 
 #### Task 4.2: Export storage service and env factory in `src/storage/index.ts`
-- [ ] Create `src/storage/index.ts` exporting `createIndiaS3StorageFromEnv` and all public storage types, errors, config, sanitizer, EXIF, and service APIs
+- [x] Create `src/storage/index.ts` exporting `createIndiaS3StorageFromEnv` and all public storage types, errors, config, sanitizer, EXIF, and service APIs
 - **Reference:** REQ-1, REQ-3, REQ-4
 - **Files:** `src/storage/index.ts`
 - **Verification:** `npx tsc --noEmit` and `{config.stack.build_cmd}` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
