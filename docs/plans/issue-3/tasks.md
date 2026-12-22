@@ -20,12 +20,12 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 **depends_on: none**
 
 #### Task 1.1: Install `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, and `@aws-sdk/lib-storage`
-- [ ] Add `"@aws-sdk/client-s3": "^3.1195.0"`, `"@aws-sdk/lib-storage": "^3.1195.0"`, and `"@aws-sdk/s3-request-presigner": "^3.1195.0"` to `dependencies` in `package.json`
-- [ ] Run `npm install` and verify `package-lock.json` resolves cleanly
+- [x] Add `"@aws-sdk/client-s3": "^3.1195.0"`, `"@aws-sdk/lib-storage": "^3.1195.0"`, and `"@aws-sdk/s3-request-presigner": "^3.1195.0"` to `dependencies` in `package.json`
+- [x] Run `npm install` and verify `package-lock.json` resolves cleanly
 - **Reference:** REQ-3, REQ-5, Design Decision 1
 - **Files:** `package.json`, `package-lock.json`
 - **Verification:** `npm install` exits `0` and `node -e "Promise.all([import('@aws-sdk/client-s3'),import('@aws-sdk/lib-storage'),import('@aws-sdk/s3-request-presigner')]).then(()=>console.log('aws_sdk_ok'))"` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Document India S3 environment variables in `.env.example`
 - [ ] Append `S3_REGION`, `S3_ENDPOINT`, `S3_PUBLIC_BUCKET`, `S3_PRIVATE_BUCKET`, `S3_PUBLIC_BASE_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, and optional `TEST_S3_ENDPOINT` placeholders to `.env.example`
