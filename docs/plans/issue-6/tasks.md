@@ -37,11 +37,11 @@
 **depends_on: Group 1**
 
 #### Task 2.1: Implement `src/tour/tourRepository.ts`
-- [ ] Create `src/tour/tourRepository.ts` exporting `getPublishedTourStops(options)` and `getPublishedTourStopBySlug(slug, options)` loading from Payload (`tour-stops`) when configured (with injectable `loadFromCms` and clean fallback to `DEFAULT_TOUR_STOPS` when DB is unset/empty)
+- [x] Create `src/tour/tourRepository.ts` exporting `getPublishedTourStops(options)` and `getPublishedTourStopBySlug(slug, options)` loading from Payload (`tour-stops`) when configured (with injectable `loadFromCms` and clean fallback to `DEFAULT_TOUR_STOPS` when DB is unset/empty)
 - **Reference:** REQ-2, REQ-3, NFR-3
 - **Files:** `src/tour/tourRepository.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Implement `SiteHeader`, `VisitMapNav`, `GateClip`, and `TourStopSection` components (`src/components/tour/*`)
 - [ ] Create `src/components/tour/SiteHeader.tsx` with trust name, Visit Map anchor, `tel:` link, `Give` CTA (`/give`), and `/admin` / `/api/health` links
