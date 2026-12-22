@@ -24,9 +24,21 @@ describe('runtime environment validation', () => {
   });
 
   describe('edge cases', () => {
-    it('REQ-6: should load Payload config module during build when DATABASE_URL is unset', () => {
-      // TODO: implement against src/payload.config.ts in Task 3.2
-      expect(true).toBe(true); // placeholder
+    it('REQ-6: should load Payload config module during build when DATABASE_URL is unset', async () => {
+      const prevDb = process.env.DATABASE_URL;
+      const prevSecret = process.env.PAYLOAD_SECRET;
+      delete process.env.DATABASE_URL;
+      delete process.env.PAYLOAD_SECRET;
+
+      try {
+        const mod = await import('@payload-config');
+        const resolved = await mod.default;
+        expect(resolved.collections.some((c) => c.slug === 'users')).toBe(true);
+        expect(() => mod.ensurePayloadRuntimeEnv()).toThrowError(MissingEnvError);
+      } finally {
+        if (prevDb !== undefined) process.env.DATABASE_URL = prevDb;
+        if (prevSecret !== undefined) process.env.PAYLOAD_SECRET = prevSecret;
+      }
     });
   });
 

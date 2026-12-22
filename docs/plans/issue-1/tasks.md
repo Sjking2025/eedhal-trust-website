@@ -82,13 +82,13 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 - **Status:** done
 
 #### Task 3.2: Create `src/collections/Users.ts`, `src/payload.config.ts`, and `src/payload-types.ts`
-- [ ] Create `src/collections/Users.ts` with `slug: 'users'`, `auth: true`, `admin: { useAsTitle: 'email' }`, and minimal `name` text field
-- [ ] Create `src/payload.config.ts` using `buildConfig`, `postgresAdapter` (reading `process.env.DATABASE_URL`), `lexicalEditor`, `sharp`, and `Users` collection, plus a runtime guard helper (`ensureRuntimeEnv`) invoked by Payload runtime hooks/endpoints so missing `DATABASE_URL` fails clearly at runtime while `next build` succeeds without a live DB
-- [ ] Generate or initialize `src/payload-types.ts` via `npx payload generate:types` (or typed stub matching `Config` until DB migration)
+- [x] Create `src/collections/Users.ts` with `slug: 'users'`, `auth: true`, `admin: { useAsTitle: 'email' }`, and minimal `name` text field
+- [x] Create `src/payload.config.ts` using `buildConfig`, `postgresAdapter` (reading `process.env.DATABASE_URL`), `lexicalEditor`, `sharp`, and `Users` collection, plus a runtime guard helper (`ensureRuntimeEnv`) invoked by Payload runtime hooks/endpoints so missing `DATABASE_URL` fails clearly at runtime while `next build` succeeds without a live DB
+- [x] Generate or initialize `src/payload-types.ts` via `npx payload generate:types` (or typed stub matching `Config` until DB migration)
 - **Reference:** REQ-2, REQ-3, REQ-5, REQ-6, Design Decision 2
 - **Files:** `src/collections/Users.ts`, `src/payload.config.ts`, `src/payload-types.ts`
 - **Verification:** `npx tsc --noEmit` passes with zero errors
-- **Status:** pending
+- **Status:** done
 
 ---
 
