@@ -1,0 +1,109 @@
+# Tasks — Issue #6: 8-Stop Guided Tour Homepage, Visit Map, and `/visit/{stop}` Pages
+
+## Plan Summary
+- **Issue:** `#6` — Implement 8-stop guided tour homepage, Visit Map, and `/visit/{stop}` pages
+- **Branch:** `feature/6-8-stop-guided-tour`
+- **Groups:** 4 groups (`6` tasks)
+
+---
+
+### Group 1: Static Assets, Tour Domain Model & Normalization (`parallel: true`)
+
+**parallel: true**
+**depends_on: none**
+
+#### Task 1.1: Mirror image assets to `public/assets/images/` and create `src/tour/tourTypes.ts` & `src/tour/tourStopsData.ts`
+- [ ] Copy existing `assets/images/*` assets into `public/assets/images/` (leaving `assets/` intact)
+- [ ] Create `src/tour/tourTypes.ts` exporting `CANONICAL_STOP_SLUGS`, `MAX_GATE_CLIP_SECONDS = 8`, `RawTourStop`, `PublishedTourStop`, `TourStopNeighbor`
+- [ ] Create `src/tour/tourStopsData.ts` exporting `DEFAULT_TOUR_STOPS` (8 canonical stops seeded from Eedhal Trust data) and pure `normalizePublishedTourStops(rawStops)` (omits unpublished or media-less stops, renumbers `1..N`, resolves `prevStop` / `nextStop` with zero gaps)
+- **Reference:** REQ-1, REQ-2, REQ-5, REQ-6
+- **Files:** `public/assets/images/*`, `src/tour/tourTypes.ts`, `src/tour/tourStopsData.ts`
+- **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
+- **Status:** pending
+
+#### Task 1.2: Create Payload `TourStops` collection (`src/collections/TourStops.ts`) & wire `payload.config.ts`
+- [ ] Create `src/collections/TourStops.ts` with `slug: 'tour-stops'`, Issue #4 RBAC (`tour_stops`), `published` visibility filtering, *Place before claim* fields, and `beforeValidate` hook rejecting `videoDurationSeconds > 8`
+- [ ] Register `TourStops` in `src/payload.config.ts` and update `src/payload-types.ts`
+- **Reference:** REQ-2, REQ-5
+- **Files:** `src/collections/TourStops.ts`, `src/payload.config.ts`, `src/payload-types.ts`
+- **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
+- **Status:** pending
+
+---
+
+### Group 2: CMS Repository & Guided Tour UI Components
+
+**parallel: false**
+**depends_on: Group 1**
+
+#### Task 2.1: Implement `src/tour/tourRepository.ts`
+- [ ] Create `src/tour/tourRepository.ts` exporting `getPublishedTourStops(options)` and `getPublishedTourStopBySlug(slug, options)` loading from Payload (`tour-stops`) when configured (with injectable `loadFromCms` and clean fallback to `DEFAULT_TOUR_STOPS` when DB is unset/empty)
+- **Reference:** REQ-2, REQ-3, NFR-3
+- **Files:** `src/tour/tourRepository.ts`
+- **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
+- **Status:** pending
+
+#### Task 2.2: Implement `SiteHeader`, `VisitMapNav`, `GateClip`, and `TourStopSection` components (`src/components/tour/*`)
+- [ ] Create `src/components/tour/SiteHeader.tsx` with trust name, Visit Map anchor, `tel:` link, `Give` CTA (`/give`), and `/admin` / `/api/health` links
+- [ ] Create `src/components/tour/VisitMapNav.tsx` using accessible `<details>` + `<nav aria-label="Visit Map">` listing published stops `1..N` with `/#{slug}` and `/visit/{slug}` links
+- [ ] Create `src/components/tour/GateClip.tsx` (`'use client'`) rendering `muted`, `playsInline`, `<= 8s` video with `IntersectionObserver` off-screen pause, `prefers-reduced-motion` static fallback, and `<noscript>` `<img>`
+- [ ] Create `src/components/tour/TourStopSection.tsx` rendering complete no-JS-readable HTML sections (*Place before claim* + fallback still + stop navigation)
+- [ ] Create `src/components/tour/SiteFooter.tsx` shared footer
+- **Reference:** REQ-1, REQ-3, REQ-4, REQ-5
+- **Files:** `src/components/tour/SiteHeader.tsx`, `src/components/tour/VisitMapNav.tsx`, `src/components/tour/GateClip.tsx`, `src/components/tour/TourStopSection.tsx`, `src/components/tour/SiteFooter.tsx`
+- **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
+- **Status:** pending
+
+---
+
+### Group 3: App Router Pages & Reduced-Motion Styles
+
+**parallel: false**
+**depends_on: Group 2**
+
+#### Task 3.1: Update `globals.css`, implement guided tour `/` (`page.tsx`), and implement `/visit/[stop]/page.tsx`
+- [ ] Update `src/app/(frontend)/globals.css` with guided tour layout, Visit Map styles, `>= 44x44px` touch targets, `<= 400ms` `opacity`/`transform` transitions, and `@media (prefers-reduced-motion: reduce)` disable rules
+- [ ] Update `src/app/(frontend)/page.tsx` to render all published tour stops (`The gate` .. `The front desk`), persistent `SiteHeader`, `VisitMapNav`, and `SiteFooter` completely in SSR HTML
+- [ ] Create `src/app/(frontend)/visit/[stop]/page.tsx` rendering standalone stop detail, Prev/Next stop navigation, Visit Map, `generateMetadata`, and HTTP `404` (`notFound()`) when unpublished or unknown
+- **Reference:** REQ-1, REQ-2, REQ-3, REQ-4, REQ-5
+- **Files:** `src/app/(frontend)/globals.css`, `src/app/(frontend)/page.tsx`, `src/app/(frontend)/visit/[stop]/page.tsx`
+- **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` exit `0`
+- **Status:** pending
+
+---
+
+### Group 4: Tests & Full Verification
+
+**parallel: false**
+**depends_on: Group 3**
+
+#### Task 4.1: Complete `tests/tour.test.ts`, update `tests/routes.test.tsx`, and run full verification
+- [ ] Complete `tests/tour.test.ts` covering happy path (`1..8` stops, Visit Map, `/#accounts-room`, `/visit/courtyard`), edge case (SSR HTML readability without `<script>` tags / JS disabled + fallback stills, unpublishing a stop dynamically re-numbers Visit Map & prev/next links, reduced-motion & `<= 8s` Gate clip bounds), and error case (`/visit/unpublished-stop` invokes `notFound()`, rejecting `videoDurationSeconds > 8` in `TourStops`)
+- [ ] Update `tests/routes.test.tsx` to `await HomePage()` and verify `tour-stops` collection registration
+- [ ] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
+- **Reference:** REQ-1..REQ-6
+- **Files:** `tests/tour.test.ts`, `tests/routes.test.tsx`
+- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing
+- **Status:** pending
+
+---
+
+## Dependencies
+
+```text
+Group 1 (Assets + Tour Model + TourStops CMS, parallel: true)
+         ↓
+Group 2 (Tour Repository + UI Components, parallel: false)
+         ↓
+Group 3 (globals.css + / page + /visit/[stop] page, parallel: false)
+         ↓
+Group 4 (Tests & Full Verification, parallel: false)
+```
+
+## Definition of Done
+
+- [ ] All tasks marked `Status: done`
+- [ ] `npm run build` — zero errors
+- [ ] `npm run lint` — zero errors
+- [ ] `npm test` — all pass
+- [ ] All REQ-IDs (`REQ-1`..`REQ-6`) addressed
