@@ -50,12 +50,12 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 - **Status:** done
 
 #### Task 2.2: Configure strict `tsconfig.json` and `next.config.ts`
-- [ ] Write `tsconfig.json` with `"strict": true`, `"noUncheckedIndexedAccess": true`, `"noImplicitOverride": true`, `"noEmit": true`, `"paths": { "@/*": ["./src/*"], "@payload-config": ["./src/payload.config.ts"] }`
-- [ ] Write `next.config.ts` wrapping `nextConfig` with `withPayload(nextConfig)` from `@payloadcms/next/withPayload`
+- [x] Write `tsconfig.json` with `"strict": true`, `"noUncheckedIndexedAccess": true`, `"noImplicitOverride": true`, `"noEmit": true`, `"paths": { "@/*": ["./src/*"], "@payload-config": ["./src/payload.config.ts"] }`
+- [x] Write `next.config.ts` wrapping `nextConfig` with `withPayload(nextConfig)` from `@payloadcms/next/withPayload`
 - **Reference:** REQ-2, REQ-3, Design Decision 1
 - **Files:** `tsconfig.json`, `next.config.ts`
 - **Verification:** `npx tsc --noEmit` runs without config errors (once `src/` files exist)
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.3: Configure `eslint.config.mjs` and `vitest.config.ts`
 - [ ] Write `eslint.config.mjs` using Next.js flat config (`eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`) ignoring `.next/**`, `legacy/**`, `node_modules/**`, `coverage/**`
