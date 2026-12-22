@@ -107,21 +107,21 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 **depends_on: Group 4**
 
 #### Task 5.1: Run full typecheck, lint, build, and test suite
-- [ ] Run `npx tsc --noEmit`
-- [ ] Run `{config.stack.lint_cmd}`
-- [ ] Run `{config.stack.build_cmd}` without `DATABASE_URL` set
-- [ ] Run `{config.stack.test_cmd}` and confirm all unit tests pass
+- [x] Run `npx tsc --noEmit`
+- [x] Run `{config.stack.lint_cmd}`
+- [x] Run `{config.stack.build_cmd}` without `DATABASE_URL` set
+- [x] Run `{config.stack.test_cmd}` and confirm all unit tests pass
 - **Reference:** REQ-8
 - **Files:** none (verification only)
 - **Verification:** All four commands exit `0` with zero errors
-- **Status:** pending
+- **Status:** done
 
 #### Task 5.2: Run live PostgreSQL up/down, precision, and immutability trigger verification (when `TEST_DATABASE_URL` available)
-- [ ] Execute live PG integration test if `TEST_DATABASE_URL` is configured (or document environment status if credentials are not provisioned), verifying `up` -> balanced `> 10^9` paise insert -> `UPDATE`/`DELETE` trigger rejection -> `down`
+- [x] Execute live PG integration test if `TEST_DATABASE_URL` is configured (or document environment status if credentials are not provisioned), verifying `up` -> balanced `> 10^9` paise insert -> `UPDATE`/`DELETE` trigger rejection -> `down`
 - **Reference:** REQ-3, REQ-5, REQ-7, REQ-8
 - **Files:** none (verification only)
 - **Verification:** Captured test runner output confirming either live PG pass or gated skip with unit coverage passing
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -139,12 +139,13 @@ Group 1 (Dependencies & .env.example, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `{config.stack.build_cmd}` — zero errors
-- [ ] `{config.stack.lint_cmd}` — zero errors
-- [ ] `{config.stack.test_cmd}` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-2/requirements.md` addressed
+- [x] All tasks marked `Status: done`
+- [x] `{config.stack.build_cmd}` — zero errors
+- [x] `{config.stack.lint_cmd}` — zero errors
+- [x] `{config.stack.test_cmd}` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-2/requirements.md` addressed
 
 ## Deviations
 
 - **`vitest.config.ts` (`testTimeout: 15000`)**: Increased Vitest default test timeout from `5000` ms to `15000` ms because cold-importing Payload CMS modules (`@payload-config` + `@payloadcms/next/routes`) in `tests/routes.test.tsx` exceeded `5000` ms under parallel test execution.
+- **Task 5.2 (Live PostgreSQL integration test)**: `TEST_DATABASE_URL` was not set in the local environment (`TEST_DATABASE_URL_SET=False`), so the live PG trigger/migration block in `tests/ledger.test.ts` gated cleanly per `REQ-8` while all unit/mocked integration assertions and all 25 total tests passed.
