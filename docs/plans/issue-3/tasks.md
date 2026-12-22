@@ -84,11 +84,11 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 **depends_on: Group 2, Group 3**
 
 #### Task 4.1: Implement `IndiaS3StorageService` in `src/storage/s3StorageService.ts`
-- [ ] Create `src/storage/s3StorageService.ts` supporting streaming multipart `Upload` (`@aws-sdk/lib-storage`), `uploadPrivateObject()` (enforcing `ACL: 'private'` + `AES256`/`aws:kms` encryption and rejecting overrides), `uploadPublicDerivative()`, `uploadMediaWithOriginal()`, and `getPrivateSignedUrl()` (capped at `<= 900s` via `@aws-sdk/s3-request-presigner`)
+- [x] Create `src/storage/s3StorageService.ts` supporting streaming multipart `Upload` (`@aws-sdk/lib-storage`), `uploadPrivateObject()` (enforcing `ACL: 'private'` + `AES256`/`aws:kms` encryption and rejecting overrides), `uploadPublicDerivative()`, `uploadMediaWithOriginal()`, and `getPrivateSignedUrl()` (capped at `<= 900s` via `@aws-sdk/s3-request-presigner`)
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6
 - **Files:** `src/storage/s3StorageService.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 4.2: Export storage service and env factory in `src/storage/index.ts`
 - [ ] Create `src/storage/index.ts` exporting `createIndiaS3StorageFromEnv` and all public storage types, errors, config, sanitizer, EXIF, and service APIs
