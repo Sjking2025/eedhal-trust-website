@@ -42,12 +42,12 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 **depends_on: Group 1**
 
 #### Task 2.1: Initialize `package.json` with pinned compatible versions and install dependencies
-- [ ] Write `package.json` with `"type": "module"`, scripts (`dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:watch`, `payload`), `"engines": { "node": ">=22.0.0" }`, and pinned dependencies: `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1`, `payload@3.97.0`, `@payloadcms/next@3.97.0`, `@payloadcms/db-postgres@3.97.0`, `@payloadcms/richtext-lexical@3.97.0`, `graphql@^16.15.0`, `sharp@^0.35.6`; and devDependencies: `typescript@^5.9.3`, `@types/node@^22.15.0`, `@types/react@^19.1.0`, `@types/react-dom@^19.1.0`, `eslint@^9.39.5`, `eslint-config-next@16.5.3`, `vitest@^4.1.12`
-- [ ] Run `npm install` and verify `package-lock.json` is generated cleanly with zero peer dependency errors
+- [x] Write `package.json` with `"type": "module"`, scripts (`dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:watch`, `payload`), `"engines": { "node": ">=22.0.0" }`, and pinned dependencies: `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1`, `payload@3.97.0`, `@payloadcms/next@3.97.0`, `@payloadcms/db-postgres@3.97.0`, `@payloadcms/richtext-lexical@3.97.0`, `graphql@^16.15.0`, `sharp@^0.35.6`; and devDependencies: `typescript@^5.9.3`, `@types/node@^22.15.0`, `@types/react@^19.1.0`, `@types/react-dom@^19.1.0`, `eslint@^9.39.5`, `eslint-config-next@16.5.3`, `vitest@^4.1.12`
+- [x] Run `npm install` and verify `package-lock.json` is generated cleanly with zero peer dependency errors
 - **Reference:** REQ-1, Design Decision 1, Design Decision 4
 - **Files:** `package.json`, `package-lock.json`
 - **Verification:** `npm install` exits with code `0` and `node -e "import('./package.json',{with:{type:'json'}}).then(()=>process.exit(0))"` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Configure strict `tsconfig.json` and `next.config.ts`
 - [ ] Write `tsconfig.json` with `"strict": true`, `"noUncheckedIndexedAccess": true`, `"noImplicitOverride": true`, `"noEmit": true`, `"paths": { "@/*": ["./src/*"], "@payload-config": ["./src/payload.config.ts"] }`
