@@ -146,22 +146,22 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 **depends_on: Group 4, Group 5**
 
 #### Task 6.1: Run full lint, typecheck, build, and unit tests
-- [ ] Run `npx tsc --noEmit`
-- [ ] Run `{config.stack.lint_cmd}`
-- [ ] Run `{config.stack.build_cmd}` without `DATABASE_URL` set (verifying REQ-6)
-- [ ] Run `{config.stack.test_cmd}` and verify all tests pass
+- [x] Run `npx tsc --noEmit`
+- [x] Run `{config.stack.lint_cmd}`
+- [x] Run `{config.stack.build_cmd}` without `DATABASE_URL` set (verifying REQ-6)
+- [x] Run `{config.stack.test_cmd}` and verify all tests pass
 - **Reference:** REQ-1, REQ-2, REQ-6
 - **Files:** none (verification only)
 - **Verification:** All four commands exit with code `0` and zero warnings/errors
-- **Status:** pending
+- **Status:** done
 
 #### Task 6.2: Verify runtime HTTP 200 and missing `DATABASE_URL` diagnostic behavior
-- [ ] Start built Next.js server (`npm run start`) with `DATABASE_URL` unset and verify `/api/health` returns `200`, `/` returns `200`, and `/admin` or Payload initialization throws/logs clear missing-`DATABASE_URL` diagnostic without leaking secrets
-- [ ] Verify if a local PostgreSQL instance is available, `/admin` responds HTTP `200`; otherwise document the runtime DB check result in verification notes
+- [x] Start built Next.js server (`npm run start`) with `DATABASE_URL` unset and verify `/api/health` returns `200`, `/` returns `200`, and `/admin` or Payload initialization throws/logs clear missing-`DATABASE_URL` diagnostic without leaking secrets
+- [x] Verify if a local PostgreSQL instance is available, `/admin` responds HTTP `200`; otherwise document the runtime DB check result in verification notes
 - **Reference:** REQ-3, REQ-4, REQ-5
 - **Files:** none (verification only)
 - **Verification:** Captured HTTP status codes and diagnostic error output from live server process
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -181,14 +181,15 @@ Group 3 (Env Guard & Payload Config, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `{config.stack.build_cmd}` — zero errors
-- [ ] `{config.stack.lint_cmd}` — zero errors
-- [ ] `{config.stack.test_cmd}` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-1/requirements.md` addressed
+- [x] All tasks marked `Status: done`
+- [x] `{config.stack.build_cmd}` — zero errors
+- [x] `{config.stack.lint_cmd}` — zero errors
+- [x] `{config.stack.test_cmd}` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-1/requirements.md` addressed
 
 ## Deviations
 
 - **Task 4.1 (`src/app/(frontend)/page.tsx`)**: Used `<Link href="/api/health" prefetch={false}>` instead of `<a href="/api/health">` to satisfy `@next/next/no-html-link-for-pages` in `eslint-config-next`.
 - **Task 2.2 (`tsconfig.json`) & `.gitignore`**: `next build` added `.next/dev/types/**/*.ts` to `tsconfig.json` `include`, and `next-env.d.ts` + `*.tsbuildinfo` were added to `.gitignore` to keep generated Next/TS artifacts untracked.
 - **Test verification (`tests/routes.test.tsx`)**: REQ-3 verifies Payload REST/GraphQL route exports and `payload.config` via dynamic import plus `admin/[[...segments]]/page.tsx` source checks to avoid Node Vitest importing `@payloadcms/ui`'s `.css` stylesheet files.
+- **Task 6.2 (`/admin` live DB check)**: `next start` smoke check verified `/` (`200`), `/api/health` (`200`), and `/api/users` missing-`DATABASE_URL` diagnostic (`500` + `MissingEnvError`). Local PostgreSQL port `5432` is open, while `.env` credentials/database are not provisioned in Issue `#1` (configured in Issue `#2`).
