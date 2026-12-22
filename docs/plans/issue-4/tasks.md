@@ -20,18 +20,18 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS Â
 **depends_on: none**
 
 #### Task 1.1: Implement RFC 6238 TOTP MFA module in `src/auth/totp.ts`
-- [ ] Create `src/auth/totp.ts` exporting `generateTotpSecret()`, `generateTotpCode(secret, timeMs?)`, `verifyTotpCode(secret, code, options?)` (30s period, `Â±1` step skew, `crypto.timingSafeEqual`), and `buildOtpAuthUri(...)`
+- [x] Create `src/auth/totp.ts` exporting `generateTotpSecret()`, `generateTotpCode(secret, timeMs?)`, `verifyTotpCode(secret, code, options?)` (30s period, `Â±1` step skew, `crypto.timingSafeEqual`), and `buildOtpAuthUri(...)`
 - **Reference:** REQ-1, Design Decision 1
 - **Files:** `src/auth/totp.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Implement 30-minute idle session validator in `src/auth/sessionGuard.ts`
-- [ ] Create `src/auth/sessionGuard.ts` exporting `IDLE_TIMEOUT_MS` (`30 * 60 * 1000`), `StaffSessionContext`, `AuthGuardError`, `isSessionIdleExpired(lastActivityAt, nowMs?)`, and `assertStaffSession(session, nowMs?)`
+- [x] Create `src/auth/sessionGuard.ts` exporting `IDLE_TIMEOUT_MS` (`30 * 60 * 1000`), `StaffSessionContext`, `AuthGuardError`, `isSessionIdleExpired(lastActivityAt, nowMs?)`, and `assertStaffSession(session, nowMs?)`
 - **Reference:** REQ-2
 - **Files:** `src/auth/sessionGuard.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -41,18 +41,18 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS Â
 **depends_on: none**
 
 #### Task 2.1: Implement SRS Â§2.2 5-role RBAC matrix in `src/auth/rbac.ts`
-- [ ] Create `src/auth/rbac.ts` exporting `STAFF_ROLES` (`Administrator`, `Accounts`, `Content`, `Enquiries`, `Auditor`), `AuthResource`, `AuthAction`, `PERMISSION_MATRIX`, `isStaffRole()`, `hasPermission(role, resource, action)`, and `assertPermission(role, resource, action)`
+- [x] Create `src/auth/rbac.ts` exporting `STAFF_ROLES` (`Administrator`, `Accounts`, `Content`, `Enquiries`, `Auditor`), `AuthResource`, `AuthAction`, `PERMISSION_MATRIX`, `isStaffRole()`, `hasPermission(role, resource, action)`, and `assertPermission(role, resource, action)`
 - **Reference:** REQ-3
 - **Files:** `src/auth/rbac.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Implement immutable `ledger.audit_logs` writer in `src/auth/auditLogger.ts`
-- [ ] Create `src/auth/auditLogger.ts` exporting `AuditAction`, `AuditEventInput`, `hashIpAddress(ip, salt?)`, `maskPan(pan)`, and `recordAuditEvent(client, event)` inserting parameterized rows into `ledger.audit_logs`
+- [x] Create `src/auth/auditLogger.ts` exporting `AuditAction`, `AuditEventInput`, `hashIpAddress(ip, salt?)`, `maskPan(pan)`, and `recordAuditEvent(client, event)` inserting parameterized rows into `ledger.audit_logs`
 - **Reference:** REQ-5, Design Decision 2
 - **Files:** `src/auth/auditLogger.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
