@@ -58,12 +58,12 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 - **Status:** done
 
 #### Task 2.3: Configure `eslint.config.mjs` and `vitest.config.ts`
-- [ ] Write `eslint.config.mjs` using Next.js flat config (`eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`) ignoring `.next/**`, `legacy/**`, `node_modules/**`, `coverage/**`
-- [ ] Write `vitest.config.ts` with `resolve.alias` mapping `@` to `./src` and `@payload-config` to `./src/payload.config.ts`, excluding `.next/**` and `legacy/**`
+- [x] Write `eslint.config.mjs` using Next.js flat config (`eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`) ignoring `.next/**`, `legacy/**`, `node_modules/**`, `coverage/**`
+- [x] Write `vitest.config.ts` with `resolve.alias` mapping `@` to `./src` and `@payload-config` to `./src/payload.config.ts`, excluding `.next/**` and `legacy/**`
 - **Reference:** REQ-1, REQ-2, Design Decision 4
 - **Files:** `eslint.config.mjs`, `vitest.config.ts`
 - **Verification:** Both files parse with zero syntax errors under Node/TypeScript
-- **Status:** pending
+- **Status:** done
 
 ---
 
