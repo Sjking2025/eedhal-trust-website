@@ -6,3 +6,5 @@ export * from './retryPolicy';
 export * from './metrics';
 export * from './jobQueueService';
 export * from './backgroundWorker';
+export * from './workerHealthHandler';
+export * from './deadLetterAdminHandler';

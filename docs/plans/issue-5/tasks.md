@@ -83,20 +83,20 @@
 **depends_on: Group 3**
 
 #### Task 4.1: Implement `GET /api/worker/health` endpoint
-- [ ] Create `src/worker/workerHealthHandler.ts` exporting `handleWorkerHealthGet(request, deps)` returning HTTP `200` with queue depth counts (and `503` diagnostic when DB check explicitly fails, without throwing unhandled errors)
-- [ ] Create `src/app/api/worker/health/route.ts` exporting `dynamic = 'force-dynamic'` and `GET`
+- [x] Create `src/worker/workerHealthHandler.ts` exporting `handleWorkerHealthGet(request, deps)` returning HTTP `200` with queue depth counts (and `503` diagnostic when DB check explicitly fails, without throwing unhandled errors)
+- [x] Create `src/app/api/worker/health/route.ts` exporting `dynamic = 'force-dynamic'` and `GET`
 - **Reference:** REQ-6
 - **Files:** `src/worker/workerHealthHandler.ts`, `src/app/api/worker/health/route.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 4.2: Implement `GET` & `POST /api/admin/dead-letter-jobs` endpoints
-- [ ] Create `src/worker/deadLetterAdminHandler.ts` exporting `handleDeadLetterGet(request, deps)` and `handleDeadLetterPost(request, deps)` enforcing `resolveStaffSessionFromRequest`, `assertStaffSession`, RBAC `settings` (`read` / `update`), requeue/dismiss transitions, and `SETTINGS_EDIT` audit logging
-- [ ] Create `src/app/api/admin/dead-letter-jobs/route.ts` exporting `dynamic = 'force-dynamic'`, `GET`, and `POST`
+- [x] Create `src/worker/deadLetterAdminHandler.ts` exporting `handleDeadLetterGet(request, deps)` and `handleDeadLetterPost(request, deps)` enforcing `resolveStaffSessionFromRequest`, `assertStaffSession`, RBAC `settings` (`read` / `update`), requeue/dismiss transitions, and `SETTINGS_EDIT` audit logging
+- [x] Create `src/app/api/admin/dead-letter-jobs/route.ts` exporting `dynamic = 'force-dynamic'`, `GET`, and `POST`
 - **Reference:** REQ-5
-- **Files:** `src/worker/deadLetterAdminHandler.ts`, `src/app/api/admin/dead-letter-jobs/route.ts`
+- **Files:** `src/worker/deadLetterAdminHandler.ts`, `src/app/api/admin/dead-letter-jobs/route.ts`, `src/worker/exports.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
