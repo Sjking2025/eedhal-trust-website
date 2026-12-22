@@ -6,12 +6,13 @@ import {
   check,
   index,
   jsonb,
-  pgSchema,
   text,
   timestamp,
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
+import { backgroundJobs, deadLetterJobs } from './jobQueueSchema';
+import { ledgerSchema } from './ledgerNamespace';
 import type {
   AccountKind,
   EntrySide,
@@ -19,7 +20,7 @@ import type {
   PreArnStatus,
 } from './ledgerTypes';
 
-export const ledgerSchema = pgSchema('ledger');
+export { ledgerSchema, backgroundJobs, deadLetterJobs };
 
 export const ledgerAccounts = ledgerSchema.table(
   'ledger_accounts',
@@ -149,6 +150,8 @@ export const ledgerTables = {
   ledger_entries: ledgerEntries,
   pre_arn_pool: preArnPool,
   audit_logs: auditLogs,
+  background_jobs: backgroundJobs,
+  dead_letter_jobs: deadLetterJobs,
 } as const;
 
 /**
