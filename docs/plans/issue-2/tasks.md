@@ -92,12 +92,12 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 - **Status:** done
 
 #### Task 4.2: Create Payload migration and wire `postgresAdapter` in `src/payload.config.ts`
-- [ ] Create `src/migrations/20261222_000001_ledger_isolation.ts` (`up` / `down` using `MigrateUpArgs` / `MigrateDownArgs` and `sql.raw` / `migrateLedgerUp` & `migrateLedgerDown`) and `src/migrations/index.ts`
-- [ ] Update `src/payload.config.ts` `postgresAdapter` with `push: false`, `migrationDir: path.resolve(dirname, 'migrations')`, `prodMigrations: migrations`, and `beforeSchemaInit: [registerLedgerSchema]`
+- [x] Create `src/migrations/20261222_000001_ledger_isolation.ts` (`up` / `down` using `MigrateUpArgs` / `MigrateDownArgs` and `sql.raw` / `migrateLedgerUp` & `migrateLedgerDown`) and `src/migrations/index.ts`
+- [x] Update `src/payload.config.ts` `postgresAdapter` with `push: false`, `migrationDir: path.resolve(dirname, 'migrations')`, `prodMigrations: migrations`, and `beforeSchemaInit: [registerLedgerSchema]`
 - **Reference:** REQ-1, REQ-7, Design Decision 2
 - **Files:** `src/migrations/20261222_000001_ledger_isolation.ts`, `src/migrations/index.ts`, `src/payload.config.ts`
 - **Verification:** `npx tsc --noEmit` and `{config.stack.build_cmd}` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -147,4 +147,4 @@ Group 1 (Dependencies & .env.example, parallel: false)
 
 ## Deviations
 
-*(Empty initially. `dev-implement` and `dev-parallel` append notes here when a step differs from plan.)*
+- **`vitest.config.ts` (`testTimeout: 15000`)**: Increased Vitest default test timeout from `5000` ms to `15000` ms because cold-importing Payload CMS modules (`@payload-config` + `@payloadcms/next/routes`) in `tests/routes.test.tsx` exceeded `5000` ms under parallel test execution.

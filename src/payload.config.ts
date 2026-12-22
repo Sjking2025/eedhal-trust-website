@@ -1,11 +1,13 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { postgresAdapter } from '@payloadcms/db-postgres';
+import { postgresAdapter, type PostgresAdapterArgs } from '@payloadcms/db-postgres';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { Users } from './collections/Users';
+import { registerLedgerSchema } from './db/ledgerSchema';
 import { assertDatabaseUrlConfigured, validateServerEnv } from './lib/env';
+import { migrations } from './migrations';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -14,6 +16,16 @@ export function ensurePayloadRuntimeEnv(): void {
   assertDatabaseUrlConfigured();
   validateServerEnv();
 }
+
+export const postgresAdapterOptions: PostgresAdapterArgs = {
+  push: false,
+  migrationDir: path.resolve(dirname, 'migrations'),
+  prodMigrations: migrations,
+  beforeSchemaInit: [registerLedgerSchema],
+  pool: {
+    connectionString: process.env.DATABASE_URL || '',
+  },
+};
 
 export default buildConfig({
   admin: {
@@ -28,11 +40,7 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || '',
-    },
-  }),
+  db: postgresAdapter(postgresAdapterOptions),
   onInit: async () => {
     ensurePayloadRuntimeEnv();
   },
