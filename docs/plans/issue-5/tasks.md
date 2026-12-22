@@ -46,11 +46,11 @@
 - **Status:** done
 
 #### Task 2.2: Implement `src/worker/jobQueueService.ts`
-- [ ] Implement `enqueueJob`, `claimNextJob` (atomic CTE using `FOR UPDATE SKIP LOCKED LIMIT 1`), `completeJob`, `failOrDeadLetterJob` (retry vs atomic dead-letter upsert into `ledger.dead_letter_jobs`), `getQueueDepthMetrics`, `listDeadLetterJobs`, `requeueDeadLetterJob`, and `dismissDeadLetterJob`
+- [x] Implement `enqueueJob`, `claimNextJob` (atomic CTE using `FOR UPDATE SKIP LOCKED LIMIT 1`), `completeJob`, `failOrDeadLetterJob` (retry vs atomic dead-letter upsert into `ledger.dead_letter_jobs`), `getQueueDepthMetrics`, `listDeadLetterJobs`, `requeueDeadLetterJob`, and `dismissDeadLetterJob`
 - **Reference:** REQ-2, REQ-3, REQ-4, REQ-5, REQ-6
 - **Files:** `src/worker/jobQueueService.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
