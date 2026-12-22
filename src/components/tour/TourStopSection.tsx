@@ -11,8 +11,8 @@ export interface TourStopSectionProps {
 }
 
 /**
- * Server-rendered guided tour stop opening with Place before claim (location,
- * activity, and cost context) paired with a fallback still image and navigation links.
+ * Server-rendered guided tour stop framed with EMC Bento surfaces, pill eyebrow,
+ * Place before claim context, fallback still image, and Split-Arrow CTA navigation.
  */
 export function TourStopSection({
   stop,
@@ -30,8 +30,12 @@ export function TourStopSection({
       data-stop-number={String(stop.stopNumber)}
     >
       <div className="tour-stop-header">
-        <span className="badge">
-          Stop {stop.stopNumber} of {stop.totalStops} &bull; {stop.locationLabel}
+        <span className="emc-eyebrow">
+          <span className="emc-eyebrow-dot" aria-hidden="true" />
+          <span className="tabular-nums">
+            Stop {stop.stopNumber} of {stop.totalStops}
+          </span>
+          <span>&bull; {stop.locationLabel}</span>
         </span>
 
         {headingLevel === 'h1' ? (
@@ -68,8 +72,11 @@ export function TourStopSection({
       <p className="tour-stop-body">{stop.body}</p>
 
       <div className="actions">
-        <Link href={stop.ctaHref} className="btn btn-primary">
-          {stop.ctaLabel}
+        <Link href={stop.ctaHref} className="btn btn-primary btn-split">
+          <span>{stop.ctaLabel}</span>
+          <span className="btn-arrow-chip" aria-hidden="true">
+            &rarr;
+          </span>
         </Link>
         {showSequentialNav ? (
           <Link href={`/#${stop.slug}`} className="btn btn-secondary">
@@ -83,10 +90,7 @@ export function TourStopSection({
       </div>
 
       {showSequentialNav ? (
-        <nav
-          aria-label="Adjacent Tour Stops"
-          className="tour-sequence-nav"
-        >
+        <nav aria-label="Adjacent Tour Stops" className="tour-sequence-nav">
           {stop.prevStop ? (
             <Link
               href={`/visit/${stop.prevStop.slug}`}
@@ -96,7 +100,7 @@ export function TourStopSection({
               &larr; Previous: {stop.prevStop.stopNumber}. {stop.prevStop.title}
             </Link>
           ) : (
-            <span className="tour-nav-spacer" aria-hidden="true" />
+            <span aria-hidden="true" />
           )}
 
           {stop.nextStop ? (
@@ -108,7 +112,7 @@ export function TourStopSection({
               Next: {stop.nextStop.stopNumber}. {stop.nextStop.title} &rarr;
             </Link>
           ) : (
-            <span className="tour-nav-spacer" aria-hidden="true" />
+            <span aria-hidden="true" />
           )}
         </nav>
       ) : null}

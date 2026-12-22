@@ -6,7 +6,7 @@ export interface SiteHeaderProps {
 }
 
 /**
- * Persistent site header rendered across the guided tour homepage and standalone `/visit/{stop}` pages.
+ * Persistent translucent site header implementing EMC floating pill links and Split-Arrow Give CTA.
  */
 export function SiteHeader({ visitMapHref = '#visit-map' }: SiteHeaderProps) {
   return (
@@ -36,14 +36,17 @@ export function SiteHeader({ visitMapHref = '#visit-map' }: SiteHeaderProps) {
             <a href="tel:+919800000000" className="tour-nav-link">
               Call Trust
             </a>
-            <Link href="/give" className="btn btn-primary">
-              Give
-            </Link>
             <Link href="/admin" className="tour-nav-link">
               Admin Portal
             </Link>
             <Link href="/api/health" prefetch={false} className="tour-nav-link">
               Service Health
+            </Link>
+            <Link href="/give" className="btn btn-primary btn-split">
+              <span>Give</span>
+              <span className="btn-arrow-chip" aria-hidden="true">
+                &rarr;
+              </span>
             </Link>
           </nav>
         </div>

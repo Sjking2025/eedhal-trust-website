@@ -62,13 +62,13 @@
 **depends_on: Group 2**
 
 #### Task 3.1: Update `globals.css`, implement guided tour `/` (`page.tsx`), and implement `/visit/[stop]/page.tsx`
-- [ ] Update `src/app/(frontend)/globals.css` with guided tour layout, Visit Map styles, `>= 44x44px` touch targets, `<= 400ms` `opacity`/`transform` transitions, and `@media (prefers-reduced-motion: reduce)` disable rules
-- [ ] Update `src/app/(frontend)/page.tsx` to render all published tour stops (`The gate` .. `The front desk`), persistent `SiteHeader`, `VisitMapNav`, and `SiteFooter` completely in SSR HTML
-- [ ] Create `src/app/(frontend)/visit/[stop]/page.tsx` rendering standalone stop detail, Prev/Next stop navigation, Visit Map, `generateMetadata`, and HTTP `404` (`notFound()`) when unpublished or unknown
+- [x] Update `src/app/(frontend)/globals.css` & `layout.tsx` using `emc-design-system` 3-layer CSS tokens (`Manrope` + `Geist Mono`, dot-grid hero, pill eyebrows, Split-Arrow CTAs), `>= 44x44px` touch targets, `<= 400ms` `opacity`/`transform` transitions, and `@media (prefers-reduced-motion: reduce)` disable rules
+- [x] Update `src/app/(frontend)/page.tsx` (and `SiteHeader.tsx` / `TourStopSection.tsx`) to render all published tour stops (`The gate` .. `The front desk`), persistent `SiteHeader`, `VisitMapNav`, and `SiteFooter` completely in SSR HTML (plus updated `tests/routes.test.tsx` to `await HomePage()`)
+- [x] Create `src/app/(frontend)/visit/[stop]/page.tsx` rendering standalone stop detail, Prev/Next stop navigation, Visit Map, `generateMetadata`, and HTTP `404` (`notFound()`) when unpublished or unknown
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-4, REQ-5
-- **Files:** `src/app/(frontend)/globals.css`, `src/app/(frontend)/page.tsx`, `src/app/(frontend)/visit/[stop]/page.tsx`
+- **Files:** `src/app/(frontend)/layout.tsx`, `src/app/(frontend)/globals.css`, `src/app/(frontend)/page.tsx`, `src/app/(frontend)/visit/[stop]/page.tsx`, `src/components/tour/SiteHeader.tsx`, `src/components/tour/TourStopSection.tsx`, `docs/plans/issue-6/design.md`, `tests/routes.test.tsx`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 

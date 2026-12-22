@@ -21,10 +21,10 @@ The guided tour subsystem connects CMS editorial publishing with zero-JS resilie
 
 ---
 
-## 2. CSS Transitions & Reduced Motion (`src/app/(frontend)/globals.css`)
+## 2. EMC Design System, CSS Transitions & Reduced Motion (`src/app/(frontend)/globals.css`, `layout.tsx`)
 
-- Mild French Green palette (`--bg-paper`, `--french-green-50..900`) preserved.
-- Interactive transitions on `.btn`, `.tour-nav-link`, and `.tour-stop-card` use strictly `opacity` and `transform` (`<= 250ms` — well under the `400ms` cap).
+- **Design System (`emc-design-system`):** 3-layer CSS token architecture (`Primitive -> Semantic -> Component`) with Deep Teal (`#022d2c`), Electric Mint (`#00fa91` with `#022d2c` ink for high contrast), Mist canvas (`#f7f9fc`), `Manrope` + `Geist Mono` (`tabular-nums`), sticky translucent glass header, `22px × 22px` dot-matrix hero surface (`.emc-dot-grid`), pill eyebrows (`.emc-eyebrow`), skewed highlighter markers (`.emc-mark`), Bento cards, and Split-Arrow CTA buttons (`.btn-split`).
+- Interactive transitions on `.btn`, `.btn-arrow-chip`, `.tour-nav-link`, and `.tour-stop-section` use strictly `opacity` and `transform` with `--emc-ease: cubic-bezier(0.22, 1, 0.36, 1)` (`<= 260ms`, within the `400ms` cap).
 - `@media (prefers-reduced-motion: reduce)` sets `scroll-behavior: auto` and disables transitions/transforms cleanly.
 - All navigation buttons/links enforce `min-height: 44px; min-width: 44px;` for 360px+ mobile touch ergonomics.
 
