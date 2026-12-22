@@ -106,19 +106,19 @@
 **depends_on: Group 4**
 
 #### Task 5.1: Write `tests/worker.test.ts` and run full verification (`tsc`, `eslint`, `next build`, `vitest`, conditional PG)
-- [ ] Create `tests/worker.test.ts` covering:
+- [x] Create `tests/worker.test.ts` covering:
   - Happy path: enqueued job executes once, marks `completed`, and records `completedAt`
   - Edge case: two concurrent `BackgroundWorker` instances polling 50 jobs in parallel complete all 50 with zero duplicates and atomic `FOR UPDATE SKIP LOCKED` SQL verification
   - Error case: transient failures schedule backoff at `1m`, `5m`, `30m`, `6h` (`[60_000, 300_000, 1_800_000, 21_600_000]`) and move exhausted jobs into `ledger.dead_letter_jobs`
   - Admin DLQ requeue/dismiss via RBAC + MFA + audit log (`403` for non-privileged role, `200` for `Administrator`)
   - `GET /api/worker/health` queue-depth metrics and Prometheus formatter
   - Graceful `SIGTERM` (`stop()`) drains all in-flight jobs without dropping or double-claiming
-  - Conditional live PG `FOR UPDATE SKIP LOCKED` / migration verification when `TEST_DATABASE_URL` is configured
-- [ ] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
+  - Conditional live PG `FOR UPDATE SKIP LOCKED` / migration verification when `TEST_DATABASE_URL` is configured (`TEST_DATABASE_URL` unset in this environment; unit/mocked suite passes cleanly)
+- [x] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
 - **Reference:** REQ-1..REQ-8
 - **Files:** `tests/worker.test.ts`
-- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing
-- **Status:** pending
+- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing (`7` test files, `61/61` tests passed)
+- **Status:** done
 
 ---
 
@@ -138,8 +138,8 @@ Group 5 (Worker Tests & Full Verification, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `npm run build` — zero errors
-- [ ] `npm run lint` — zero errors
-- [ ] `npm test` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-8`) addressed
+- [x] All tasks marked `Status: done`
+- [x] `npm run build` — zero errors
+- [x] `npm run lint` — zero errors
+- [x] `npm test` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-8`) addressed
