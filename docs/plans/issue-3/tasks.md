@@ -42,18 +42,18 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 **depends_on: Group 1**
 
 #### Task 2.1: Define storage contracts and error classes in `src/storage/storageTypes.ts`
-- [ ] Create `src/storage/storageTypes.ts` exporting `INDIA_S3_REGIONS`, `MAX_SIGNED_URL_TTL_SECONDS` (`900`), `DEFAULT_MULTIPART_PART_SIZE_BYTES` (`5 * 1024 * 1024`), `StorageConfigError`, `StorageSecurityError`, `StorageValidationError`, and request/result interfaces
+- [x] Create `src/storage/storageTypes.ts` exporting `INDIA_S3_REGIONS`, `MAX_SIGNED_URL_TTL_SECONDS` (`900`), `DEFAULT_MULTIPART_PART_SIZE_BYTES` (`5 * 1024 * 1024`), `StorageConfigError`, `StorageSecurityError`, `StorageValidationError`, and request/result interfaces
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-5, REQ-6
 - **Files:** `src/storage/storageTypes.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Implement India-region S3 config validator in `src/storage/s3Config.ts`
-- [ ] Create `src/storage/s3Config.ts` exporting `validateIndiaS3Config(input)` and `loadIndiaS3ConfigFromEnv(source?)` enforcing `ap-south-1` / `ap-south-2`, distinct `publicBucket` vs `privateBucket`, and rejecting non-India regions or endpoints
+- [x] Create `src/storage/s3Config.ts` exporting `validateIndiaS3Config(input)` and `loadIndiaS3ConfigFromEnv(source?)` enforcing `ap-south-1` / `ap-south-2`, distinct `publicBucket` vs `privateBucket`, and rejecting non-India regions or endpoints
 - **Reference:** REQ-1, REQ-7
 - **Files:** `src/storage/s3Config.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -63,18 +63,18 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 **depends_on: Group 1**
 
 #### Task 3.1: Implement S3 object key sanitizer in `src/storage/keySanitizer.ts`
-- [ ] Create `src/storage/keySanitizer.ts` exporting `sanitizeStorageKey(key)` rejecting empty strings, leading/trailing slashes, `..` traversal, backslashes, control chars, and null bytes
+- [x] Create `src/storage/keySanitizer.ts` exporting `sanitizeStorageKey(key)` rejecting empty strings, leading/trailing slashes, `..` traversal, backslashes, control chars, and null bytes
 - **Reference:** REQ-6
 - **Files:** `src/storage/keySanitizer.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 3.2: Implement `sharp` EXIF/GPS stripping pipeline in `src/storage/exifStripper.ts`
-- [ ] Create `src/storage/exifStripper.ts` exporting `stripImageExif(buffer, options?)` (`.rotate()`, optional `maxWidthPx` resize without enlargement, output `webp`/`avif`/`jpeg` with zero `.withMetadata()`) and `inspectExifPresence(buffer)` using `sharp`
+- [x] Create `src/storage/exifStripper.ts` exporting `stripImageExif(buffer, options?)` (`.rotate()`, optional `maxWidthPx` resize without enlargement, output `webp`/`avif`/`jpeg` with zero `.withMetadata()`) and `inspectExifPresence(buffer)` using `sharp`
 - **Reference:** REQ-4, Design Decision 2
 - **Files:** `src/storage/exifStripper.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
