@@ -20,12 +20,12 @@ Implement the isolated PostgreSQL `ledger` schema, Drizzle `beforeSchemaInit` + 
 **depends_on: none**
 
 #### Task 1.1: Install direct `drizzle-orm`, `pg`, and `@types/pg` dependencies
-- [ ] Add `"drizzle-orm": "0.45.2"` and `"pg": "^8.20.0"` to `dependencies` and `"@types/pg": "^8.20.0"` to `devDependencies` in `package.json`
-- [ ] Run `npm install` and verify `package-lock.json` resolves cleanly with zero peer dependency conflicts
+- [x] Add `"drizzle-orm": "0.45.2"` and `"pg": "^8.20.0"` to `dependencies` and `"@types/pg": "^8.20.0"` to `devDependencies` in `package.json`
+- [x] Run `npm install` and verify `package-lock.json` resolves cleanly with zero peer dependency conflicts
 - **Reference:** REQ-1, REQ-2, Design Decision 1
 - **Files:** `package.json`, `package-lock.json`
 - **Verification:** `npm install` exits `0` and `node -e "import('drizzle-orm/pg-core').then(()=>console.log('drizzle_ok'))"` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Document optional `TEST_DATABASE_URL` in `.env.example`
 - [ ] Append commented `TEST_DATABASE_URL` documentation to `.env.example` for running live PostgreSQL migration and immutability trigger tests without polluting dev/prod databases
