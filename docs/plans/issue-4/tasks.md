@@ -69,13 +69,13 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS Â
 - **Status:** done
 
 #### Task 3.2: Harden `src/collections/Users.ts` and update `src/payload-types.ts`
-- [ ] Upgrade `src/collections/Users.ts` with `role` (`STAFF_ROLES`, required), `isActive`, `mfaEnabled`, `mfaSecret` (hidden & `read: () => false`), `lastActivityAt`
-- [ ] Configure `auth: { tokenExpiration: 1800, useSessions: true, maxLoginAttempts: 5, lockTime: 900000 }`, collection/field RBAC `access` (`Administrator` only for user/role management), `beforeLogin` MFA check, and `afterLogin` / `afterChange` audit hooks
-- [ ] Update `User` interface in `src/payload-types.ts` to match new fields
+- [x] Upgrade `src/collections/Users.ts` with `role` (`STAFF_ROLES`, required), `isActive`, `mfaEnabled`, `mfaSecret` (hidden & `read: () => false`), `lastActivityAt`
+- [x] Configure `auth: { tokenExpiration: 1800, useSessions: true, maxLoginAttempts: 5, lockTime: 900000 }`, collection/field RBAC `access` (`Administrator` only for user/role management), `beforeLogin` MFA check, and `afterLogin` / `afterChange` audit hooks
+- [x] Update `User` interface in `src/payload-types.ts` to match new fields
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-4, REQ-7
 - **Files:** `src/collections/Users.ts`, `src/payload-types.ts`
 - **Verification:** `npx tsc --noEmit` and `npx eslint src/collections/Users.ts` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
