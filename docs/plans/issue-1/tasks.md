@@ -28,11 +28,11 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 - **Status:** done
 
 #### Task 1.2: Document environment contract in `.env.example`
-- [ ] Create `.env.example` documenting `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `NODE_ENV` with placeholder examples and zero real credentials
+- [x] Create `.env.example` documenting `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `NODE_ENV` with placeholder examples and zero real credentials
 - **Reference:** REQ-5, REQ-8
 - **Files:** `.env.example`
 - **Verification:** `node -e "const fs=require('fs'); const s=fs.readFileSync('.env.example','utf8'); ['DATABASE_URL','PAYLOAD_SECRET','NEXT_PUBLIC_SITE_URL','NODE_ENV'].forEach(k=>{if(!s.includes(k)) process.exit(1)})"` exits `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
