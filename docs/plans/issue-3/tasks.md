@@ -105,21 +105,21 @@ Implement India-residency S3 storage (`ap-south-1`/`ap-south-2`), EXIF/GPS strip
 **depends_on: Group 4**
 
 #### Task 5.1: Run full typecheck, lint, build, and test suite
-- [ ] Run `npx tsc --noEmit`
-- [ ] Run `{config.stack.lint_cmd}`
-- [ ] Run `{config.stack.build_cmd}`
-- [ ] Run `{config.stack.test_cmd}` and confirm all unit tests (including real JPEG EXIF/GPS stripping and 25 MB stream upload) pass
+- [x] Run `npx tsc --noEmit`
+- [x] Run `{config.stack.lint_cmd}`
+- [x] Run `{config.stack.build_cmd}`
+- [x] Run `{config.stack.test_cmd}` and confirm all unit tests (including real JPEG EXIF/GPS stripping and 25 MB stream upload) pass
 - **Reference:** REQ-4, REQ-5, REQ-8
 - **Files:** none (verification only)
 - **Verification:** All four commands exit `0` with zero errors
-- **Status:** pending
+- **Status:** done
 
 #### Task 5.2: Run conditional live S3 HTTP 403 / presigned URL verification (when `TEST_S3_ENDPOINT` available)
-- [ ] Execute live S3 integration check if `TEST_S3_ENDPOINT` is configured (or document gated skip when unset)
+- [x] Execute live S3 integration check if `TEST_S3_ENDPOINT` is configured (or document gated skip when unset)
 - **Reference:** REQ-2, REQ-3, REQ-8
 - **Files:** none (verification only)
 - **Verification:** Captured test runner output confirming live S3 check or clean `TEST_S3_ENDPOINT`-gated skip
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -137,12 +137,12 @@ Group 1 (AWS SDK v3 & .env.example, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `{config.stack.build_cmd}` — zero errors
-- [ ] `{config.stack.lint_cmd}` — zero errors
-- [ ] `{config.stack.test_cmd}` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-3/requirements.md` addressed
+- [x] All tasks marked `Status: done`
+- [x] `{config.stack.build_cmd}` — zero errors
+- [x] `{config.stack.lint_cmd}` — zero errors
+- [x] `{config.stack.test_cmd}` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-8`) from `docs/plans/issue-3/requirements.md` addressed
 
 ## Deviations
 
-*(Empty initially. `dev-implement` and `dev-parallel` append notes here when a step differs from plan.)*
+- **Task 5.2 (Live S3 HTTP 403 check)**: `TEST_S3_ENDPOINT` was not configured locally (`TEST_S3_ENDPOINT_SET=False`), so the live S3 HTTP `403` block in `tests/storage.test.ts` gated cleanly per `REQ-8` while real `sharp` GPS-EXIF stripping, 25 MB streaming multipart upload, ACL/encryption guards, and presigned URL TTL checks all ran and passed (`37/37` total tests).
