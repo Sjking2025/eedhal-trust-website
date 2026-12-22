@@ -62,11 +62,11 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS Â
 **depends_on: Group 1, Group 2**
 
 #### Task 3.1: Create `src/auth/index.ts` barrel exports
-- [ ] Create `src/auth/index.ts` re-exporting TOTP, session guard, RBAC, and audit logger APIs
+- [x] Create `src/auth/index.ts` re-exporting TOTP, session guard, RBAC, and audit logger APIs
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-5
 - **Files:** `src/auth/index.ts`
 - **Verification:** `npx tsc --noEmit` exits `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 3.2: Harden `src/collections/Users.ts` and update `src/payload-types.ts`
 - [ ] Upgrade `src/collections/Users.ts` with `role` (`STAFF_ROLES`, required), `isActive`, `mfaEnabled`, `mfaSecret` (hidden & `read: () => false`), `lastActivityAt`
