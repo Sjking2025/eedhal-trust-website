@@ -47,6 +47,11 @@ export interface UserAuthOperations {
 export interface User {
   id: number;
   name?: string | null;
+  role: 'Administrator' | 'Accounts' | 'Content' | 'Enquiries' | 'Auditor';
+  isActive: boolean;
+  mfaEnabled: boolean;
+  mfaSecret?: string | null;
+  lastActivityAt?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
