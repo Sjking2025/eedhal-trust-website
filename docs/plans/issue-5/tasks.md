@@ -67,13 +67,13 @@
 - **Status:** done
 
 #### Task 3.2: Create standalone worker CLI entrypoint & barrel exports (`src/worker/index.ts`, `src/worker/exports.ts`)
-- [ ] Create `src/worker/exports.ts` exporting public queue, retry, metrics, worker, and handler APIs
-- [ ] Create `src/worker/index.ts` configuring `pg.Pool` via `assertDatabaseUrlConfigured`, registering baseline job handlers, binding `SIGTERM`/`SIGINT` graceful shutdown handlers, starting `BackgroundWorker` + health server when invoked directly, and exposing `createWorkerPool`
-- [ ] Install `tsx` (`npm install tsx`) and add `"worker": "tsx src/worker/index.ts"` script to `package.json`
+- [x] Create `src/worker/exports.ts` exporting public queue, retry, metrics, worker, and handler APIs
+- [x] Create `src/worker/index.ts` configuring `pg.Pool` via `assertDatabaseUrlConfigured`, registering baseline job handlers, binding `SIGTERM`/`SIGINT` graceful shutdown handlers, starting `BackgroundWorker` + health server when invoked directly, and exposing `createWorkerPool`
+- [x] Install `tsx` (`npm install tsx`) and add `"worker": "tsx src/worker/index.ts"` script to `package.json`
 - **Reference:** REQ-6, REQ-7, NFR-2
 - **Files:** `src/worker/exports.ts`, `src/worker/index.ts`, `package.json`, `package-lock.json`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
