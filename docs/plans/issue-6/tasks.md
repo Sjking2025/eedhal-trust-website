@@ -13,21 +13,21 @@
 **depends_on: none**
 
 #### Task 1.1: Mirror image assets to `public/assets/images/` and create `src/tour/tourTypes.ts` & `src/tour/tourStopsData.ts`
-- [ ] Copy existing `assets/images/*` assets into `public/assets/images/` (leaving `assets/` intact)
-- [ ] Create `src/tour/tourTypes.ts` exporting `CANONICAL_STOP_SLUGS`, `MAX_GATE_CLIP_SECONDS = 8`, `RawTourStop`, `PublishedTourStop`, `TourStopNeighbor`
-- [ ] Create `src/tour/tourStopsData.ts` exporting `DEFAULT_TOUR_STOPS` (8 canonical stops seeded from Eedhal Trust data) and pure `normalizePublishedTourStops(rawStops)` (omits unpublished or media-less stops, renumbers `1..N`, resolves `prevStop` / `nextStop` with zero gaps)
+- [x] Copy existing `assets/images/*` assets into `public/assets/images/` (leaving `assets/` intact)
+- [x] Create `src/tour/tourTypes.ts` exporting `CANONICAL_STOP_SLUGS`, `MAX_GATE_CLIP_SECONDS = 8`, `RawTourStop`, `PublishedTourStop`, `TourStopNeighbor`
+- [x] Create `src/tour/tourStopsData.ts` exporting `DEFAULT_TOUR_STOPS` (8 canonical stops seeded from Eedhal Trust data) and pure `normalizePublishedTourStops(rawStops)` (omits unpublished or media-less stops, renumbers `1..N`, resolves `prevStop` / `nextStop` with zero gaps)
 - **Reference:** REQ-1, REQ-2, REQ-5, REQ-6
 - **Files:** `public/assets/images/*`, `src/tour/tourTypes.ts`, `src/tour/tourStopsData.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Create Payload `TourStops` collection (`src/collections/TourStops.ts`) & wire `payload.config.ts`
-- [ ] Create `src/collections/TourStops.ts` with `slug: 'tour-stops'`, Issue #4 RBAC (`tour_stops`), `published` visibility filtering, *Place before claim* fields, and `beforeValidate` hook rejecting `videoDurationSeconds > 8`
-- [ ] Register `TourStops` in `src/payload.config.ts` and update `src/payload-types.ts`
+- [x] Create `src/collections/TourStops.ts` with `slug: 'tour-stops'`, Issue #4 RBAC (`tour_stops`), `published` visibility filtering, *Place before claim* fields, and `beforeValidate` hook rejecting `videoDurationSeconds > 8`
+- [x] Register `TourStops` in `src/payload.config.ts` and update `src/payload-types.ts`
 - **Reference:** REQ-2, REQ-5
 - **Files:** `src/collections/TourStops.ts`, `src/payload.config.ts`, `src/payload-types.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 

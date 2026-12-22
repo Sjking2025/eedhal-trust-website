@@ -12,6 +12,7 @@ export interface Config {
   };
   collections: {
     users: User;
+    'tour-stops': TourStop;
   };
   collectionsSelect: Record<string, never>;
   db: {
@@ -61,6 +62,26 @@ export interface User {
   hash?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
+}
+
+export interface TourStop {
+  id: number;
+  slug: string;
+  order: number;
+  title: string;
+  locationLabel: string;
+  activitySummary: string;
+  costContext: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+  fallbackStillUrl: string;
+  fallbackStillAlt: string;
+  videoClipUrl?: string | null;
+  videoDurationSeconds?: number | null;
+  published: boolean;
+  updatedAt: string;
+  createdAt: string;
 }
 
 declare module 'payload' {
