@@ -98,20 +98,20 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 **depends_on: Group 3**
 
 #### Task 4.1: Create `(frontend)` root layout, stylesheet, and server-rendered homepage
-- [ ] Create `src/app/(frontend)/globals.css` with base typography and accessible Mild French Green theme custom properties
-- [ ] Create `src/app/(frontend)/layout.tsx` exporting `metadata` for Eethal Trust / Eedhal Trust and rendering `<html lang="en">`
-- [ ] Create `src/app/(frontend)/page.tsx` as a pure React Server Component rendering the initial accessible trust landing shell, links to `/admin` and `/api/health`, readable with JavaScript disabled
+- [x] Create `src/app/(frontend)/globals.css` with base typography and accessible Mild French Green theme custom properties
+- [x] Create `src/app/(frontend)/layout.tsx` exporting `metadata` for Eethal Trust / Eedhal Trust and rendering `<html lang="en">`
+- [x] Create `src/app/(frontend)/page.tsx` as a pure React Server Component rendering the initial accessible trust landing shell, links to `/admin` and `/api/health`, readable with JavaScript disabled
 - **Reference:** REQ-2, REQ-4
 - **Files:** `src/app/(frontend)/globals.css`, `src/app/(frontend)/layout.tsx`, `src/app/(frontend)/page.tsx`
 - **Verification:** `npx tsc --noEmit` passes; page module exports default Server Component
-- **Status:** pending
+- **Status:** done
 
 #### Task 4.2: Create `/api/health` route handler
-- [ ] Create `src/app/api/health/route.ts` exporting `GET()` returning `NextResponse.json({ ok: true, service: 'eedhal-trust', timestamp: new Date().toISOString() }, { status: 200 })`
+- [x] Create `src/app/api/health/route.ts` exporting `GET()` returning `NextResponse.json({ ok: true, service: 'eedhal-trust', timestamp: new Date().toISOString() }, { status: 200 })`
 - **Reference:** REQ-4
 - **Files:** `src/app/api/health/route.ts`
 - **Verification:** `GET` handler returns HTTP `200` and `{ ok: true, service: 'eedhal-trust' }` in unit test
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -121,22 +121,22 @@ Scaffold the strict TypeScript Next.js 16.5 App Router + Payload CMS v3 (`3.97.0
 **depends_on: Group 3**
 
 #### Task 5.1: Create `(payload)` layout, custom stylesheet, and admin catch-all routes
-- [ ] Create `src/app/(payload)/custom.scss`
-- [ ] Create `src/app/(payload)/admin/importMap.js` (initial/generated importMap)
-- [ ] Create `src/app/(payload)/layout.tsx` using `@payloadcms/next/layouts` (`RootLayout`, `handleServerFunctions`) wired to `@payload-config` and `importMap`
-- [ ] Create `src/app/(payload)/admin/[[...segments]]/page.tsx` and `not-found.tsx` using `@payloadcms/next/views` (`RootPage`, `NotFoundPage`, `generatePageMetadata`)
+- [x] Create `src/app/(payload)/custom.scss`
+- [x] Create `src/app/(payload)/admin/importMap.js` (initial/generated importMap)
+- [x] Create `src/app/(payload)/layout.tsx` using `@payloadcms/next/layouts` (`RootLayout`, `handleServerFunctions`) wired to `@payload-config` and `importMap`
+- [x] Create `src/app/(payload)/admin/[[...segments]]/page.tsx` and `not-found.tsx` using `@payloadcms/next/views` (`RootPage`, `NotFoundPage`, `generatePageMetadata`)
 - **Reference:** REQ-3, Design Decision 1
 - **Files:** `src/app/(payload)/custom.scss`, `src/app/(payload)/admin/importMap.js`, `src/app/(payload)/layout.tsx`, `src/app/(payload)/admin/[[...segments]]/page.tsx`, `src/app/(payload)/admin/[[...segments]]/not-found.tsx`
 - **Verification:** `npx payload generate:importmap` and `npx tsc --noEmit` succeed cleanly
-- **Status:** pending
+- **Status:** done
 
 #### Task 5.2: Create `(payload)` API route handlers (`/api/[...slug]`, `/api/graphql`, `/api/graphql-playground`)
-- [ ] Create `src/app/(payload)/api/[...slug]/route.ts` exporting `REST_GET`, `REST_POST`, `REST_DELETE`, `REST_PATCH`, `REST_PUT`, `REST_OPTIONS` wrapped/bound to `@payload-config` and runtime env validation
-- [ ] Create `src/app/(payload)/api/graphql/route.ts` and `src/app/(payload)/api/graphql-playground/route.ts` exporting `GRAPHQL_POST`, `REST_OPTIONS`, and `GRAPHQL_PLAYGROUND_GET`
+- [x] Create `src/app/(payload)/api/[...slug]/route.ts` exporting `REST_GET`, `REST_POST`, `REST_DELETE`, `REST_PATCH`, `REST_PUT`, `REST_OPTIONS` wrapped/bound to `@payload-config` and runtime env validation
+- [x] Create `src/app/(payload)/api/graphql/route.ts` and `src/app/(payload)/api/graphql-playground/route.ts` exporting `GRAPHQL_POST`, `REST_OPTIONS`, and `GRAPHQL_PLAYGROUND_GET`
 - **Reference:** REQ-3, REQ-5
 - **Files:** `src/app/(payload)/api/[...slug]/route.ts`, `src/app/(payload)/api/graphql/route.ts`, `src/app/(payload)/api/graphql-playground/route.ts`
 - **Verification:** `npx tsc --noEmit` passes with zero errors
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -189,4 +189,6 @@ Group 3 (Env Guard & Payload Config, parallel: false)
 
 ## Deviations
 
-*(Empty initially. `dev-implement` and `dev-parallel` append notes here when a step differs from plan.)*
+- **Task 4.1 (`src/app/(frontend)/page.tsx`)**: Used `<Link href="/api/health" prefetch={false}>` instead of `<a href="/api/health">` to satisfy `@next/next/no-html-link-for-pages` in `eslint-config-next`.
+- **Task 2.2 (`tsconfig.json`) & `.gitignore`**: `next build` added `.next/dev/types/**/*.ts` to `tsconfig.json` `include`, and `next-env.d.ts` + `*.tsbuildinfo` were added to `.gitignore` to keep generated Next/TS artifacts untracked.
+- **Test verification (`tests/routes.test.tsx`)**: REQ-3 verifies Payload REST/GraphQL route exports and `payload.config` via dynamic import plus `admin/[[...segments]]/page.tsx` source checks to avoid Node Vitest importing `@payloadcms/ui`'s `.css` stylesheet files.
