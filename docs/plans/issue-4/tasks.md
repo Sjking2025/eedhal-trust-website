@@ -92,11 +92,11 @@ Implement RFC 6238 TOTP MFA (`node:crypto`), 30-minute idle session guard, SRS �
 - **Status:** done
 
 #### Task 4.2: Implement `POST /api/staff/unmask-pan` route handler in `src/app/api/staff/unmask-pan/route.ts`
-- [ ] Create `src/app/api/staff/unmask-pan/route.ts` exporting `handleUnmaskPanPost(request, deps)` and `POST(request)` enforcing active MFA session, `pan_unmask` permission, non-empty `reason` (`>= 5` chars), HTTP `403` on violations, and `PAN_UNMASK` audit logging before returning
+- [x] Create `src/app/api/staff/unmask-pan/route.ts` exporting `handleUnmaskPanPost(request, deps)` and `POST(request)` enforcing active MFA session, `pan_unmask` permission, non-empty `reason` (`>= 5` chars), HTTP `403` on violations, and `PAN_UNMASK` audit logging before returning
 - **Reference:** REQ-2, REQ-3, REQ-5, REQ-6
-- **Files:** `src/app/api/staff/unmask-pan/route.ts`
+- **Files:** `src/app/api/staff/unmask-pan/route.ts`, `src/auth/unmaskPanHandler.ts`
 - **Verification:** `npx tsc --noEmit` and `{config.stack.build_cmd}` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
@@ -145,4 +145,4 @@ Group 2 (5-Role RBAC & Audit Logger, parallel: true) ──┘           ↓
 
 ## Deviations
 
-*(Empty initially. `dev-implement` and `dev-parallel` append notes here when a step differs from plan.)*
+- **Task 4.2 (`src/auth/unmaskPanHandler.ts`)**: Placed `handleUnmaskPanPost` in `src/auth/unmaskPanHandler.ts` (re-exported via `src/auth/index.ts`) and kept `src/app/api/staff/unmask-pan/route.ts` exporting only `dynamic` and `POST`, as Next.js 16 App Router forbids non-HTTP-handler exports in `route.ts`.
