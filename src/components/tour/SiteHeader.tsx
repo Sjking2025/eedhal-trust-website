@@ -3,13 +3,18 @@ import Link from 'next/link';
 export interface SiteHeaderProps {
   /** Base route context (`/` uses in-page anchors; standalone pages use `/#...`). */
   visitMapHref?: string;
+  /** Quick anchor for the one-screen "I am in a hurry" summary. */
+  hurryHref?: string;
 }
 
 /**
  * Minimal translucent floating header built with EMC capsule links and Split-Arrow Give CTA
  * so the opening film frame stays open and unobstructed.
  */
-export function SiteHeader({ visitMapHref = '#visit-map' }: SiteHeaderProps) {
+export function SiteHeader({
+  visitMapHref = '#visit-map',
+  hurryHref = '#hurry-summary',
+}: SiteHeaderProps) {
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -35,6 +40,9 @@ export function SiteHeader({ visitMapHref = '#visit-map' }: SiteHeaderProps) {
           </Link>
 
           <nav className="nav-links" aria-label="Primary Navigation">
+            <a href={hurryHref} className="tour-nav-link tour-hurry-link">
+              I am in a hurry
+            </a>
             <a href={visitMapHref} className="tour-nav-link">
               Visit Map
             </a>

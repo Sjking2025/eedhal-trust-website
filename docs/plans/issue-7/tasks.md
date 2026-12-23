@@ -35,20 +35,20 @@
 **depends_on: Group 1**
 
 #### Task 2.1: Create `MobileTourBottomBar` and `ResumeTourBanner`
-- [ ] Create `src/components/tour/MobileTourBottomBar.tsx` (`'use client'`) rendering Previous, current stop title, Next, and Give (`>= 44×44 px`), tracking active scroll stop on `/` via `IntersectionObserver`, saving 30-day state, and auto-hiding when `/give` or input keyboard is open
-- [ ] Create `src/components/tour/ResumeTourBanner.tsx` (`'use client'`) rendering non-blocking `"Continue from {stop}"` prompt when valid `< 30d` state exists and allowing dismiss
+- [x] Create `src/components/tour/MobileTourBottomBar.tsx` (`'use client'`) rendering Previous, current stop title, Next, and Give (`>= 44×44 px`), tracking active scroll stop on `/` via `IntersectionObserver`, saving 30-day state, and auto-hiding when `/give` or input keyboard is open
+- [x] Create `src/components/tour/ResumeTourBanner.tsx` (`'use client'`) rendering non-blocking `"Continue from {stop}"` prompt when valid `< 30d` state exists and allowing dismiss (`useSyncExternalStore` SSR-safe)
 - **Reference:** REQ-1, REQ-3
 - **Files:** `src/components/tour/MobileTourBottomBar.tsx`, `src/components/tour/ResumeTourBanner.tsx`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Create `HurrySummarySection` and update `SiteHeader`
-- [ ] Create `src/components/tour/HurrySummarySection.tsx` rendering one-screen `#hurry-summary` card with trust 12A/80G registration status, latest ledger entry, core mission facts, and prominent `Give` Split-Arrow CTA
-- [ ] Update `src/components/tour/SiteHeader.tsx` to include `"I am in a hurry"` quick jump link
+- [x] Create `src/components/tour/HurrySummarySection.tsx` rendering one-screen `#hurry-summary` card with trust 12A/80G registration status, latest ledger entry, core mission facts, and prominent `Give` Split-Arrow CTA
+- [x] Update `src/components/tour/SiteHeader.tsx` to include `"I am in a hurry"` quick jump link
 - **Reference:** REQ-2
 - **Files:** `src/components/tour/HurrySummarySection.tsx`, `src/components/tour/SiteHeader.tsx`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
