@@ -13,19 +13,19 @@
 **depends_on: none**
 
 #### Task 1.1: Create `src/media/mediaTypes.ts` and `src/media/consentGuard.ts`
-- [ ] Create `src/media/mediaTypes.ts` defining `DERIVATIVE_WIDTHS = [400, 800, 1200, 2000]`, `DERIVATIVE_FORMATS = ['avif', 'webp']`, `MAX_BULK_PHOTOS = 100`, `MAX_PHOTO_SIZE_BYTES = 25 * 1024 * 1024`, `MAX_LOCAL_CLIP_BYTES = 3 * 1024 * 1024`, `CONSENT_PURGE_DEADLINE_MS = 3_600_000`, `MediaValidationError`, and domain interfaces
-- [ ] Create `src/media/consentGuard.ts` implementing `assertPublishableMedia` (blocking empty `altText`, `consentStatus !== 'recorded'`, minor safeguarding violation, invalid clip size, uncaptioned video), and `toPrivacyEnhancedYouTubeEmbedUrl` (`youtube-nocookie.com`)
+- [x] Create `src/media/mediaTypes.ts` defining `DERIVATIVE_WIDTHS = [400, 800, 1200, 2000]`, `DERIVATIVE_FORMATS = ['avif', 'webp']`, `MAX_BULK_PHOTOS = 100`, `MAX_PHOTO_SIZE_BYTES = 25 * 1024 * 1024`, `MAX_LOCAL_CLIP_BYTES = 3 * 1024 * 1024`, `CONSENT_PURGE_DEADLINE_MS = 3_600_000`, `MediaValidationError`, and domain interfaces
+- [x] Create `src/media/consentGuard.ts` implementing `assertPublishableMedia` (blocking empty `altText`, `consentStatus !== 'recorded'`, minor safeguarding violation, invalid clip size, uncaptioned video), and `toPrivacyEnhancedYouTubeEmbedUrl` (`youtube-nocookie.com`)
 - **Reference:** REQ-1, REQ-3
 - **Files:** `src/media/mediaTypes.ts`, `src/media/consentGuard.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Implement focal-point AVIF/WebP transform pipeline (`src/media/imageTransformPipeline.ts`)
-- [ ] Create `src/media/imageTransformPipeline.ts` generating `400`, `800`, `1200`, and `2000` px `avif` and `webp` derivatives via `sharp`, honoring normalized `{ x, y }` focal points and verifying EXIF/GPS tags are stripped
+- [x] Create `src/media/imageTransformPipeline.ts` generating `400`, `800`, `1200`, and `2000` px `avif` and `webp` derivatives via `sharp`, honoring normalized `{ x, y }` focal points and verifying EXIF/GPS tags are stripped
 - **Reference:** REQ-2
 - **Files:** `src/media/imageTransformPipeline.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
