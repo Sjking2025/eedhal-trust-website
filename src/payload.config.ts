@@ -4,6 +4,8 @@ import { postgresAdapter, type PostgresAdapterArgs } from '@payloadcms/db-postgr
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
+import { MediaAlbums } from './collections/MediaAlbums';
+import { MediaItems } from './collections/MediaItems';
 import { TourStops } from './collections/TourStops';
 import { Users } from './collections/Users';
 import { registerLedgerSchema } from './db/ledgerSchema';
@@ -35,7 +37,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, TourStops],
+  collections: [Users, TourStops, MediaAlbums, MediaItems],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

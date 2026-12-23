@@ -13,6 +13,8 @@ export interface Config {
   collections: {
     users: User;
     'tour-stops': TourStop;
+    'media-albums': MediaAlbum;
+    'media-items': MediaItem;
   };
   collectionsSelect: Record<string, never>;
   db: {
@@ -84,6 +86,45 @@ export interface TourStop {
   videoClipUrl?: string | null;
   videoDurationSeconds?: number | null;
   published: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+
+export interface MediaAlbum {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  activityTag: string;
+  eventDate?: string | null;
+  locationLabel: string;
+  coverImageUrl: string;
+  coverImageAlt: string;
+  published: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+
+export interface MediaItem {
+  id: number;
+  albumSlug: string;
+  mediaKind: 'photo' | 'video';
+  title: string;
+  caption?: string | null;
+  altText?: string | null;
+  consentStatus: 'pending' | 'recorded' | 'withdrawn' | 'not_applicable';
+  minorDepicted?: boolean | null;
+  consentRef?: string | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  imageUrl: string;
+  videoSource?: ('youtube' | 'local') | null;
+  videoUrl?: string | null;
+  clipSizeBytes?: number | null;
+  captionsText?: string | null;
+  captionsVttUrl?: string | null;
+  published: boolean;
+  withdrawnAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }

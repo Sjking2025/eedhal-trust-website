@@ -56,12 +56,12 @@
 **depends_on: Group 2**
 
 #### Task 3.1: Create `MediaAlbums` & `MediaItems` Payload collections and register in `payload.config.ts`
-- [ ] Create `src/collections/MediaAlbums.ts` and `src/collections/MediaItems.ts` enforcing `media` RBAC, public `read` restricted to `published = true AND consentStatus = 'recorded'`, `beforeValidate` HTTP `422` `assertPublishableMedia`, and `afterChange` consent withdrawal purge hook
-- [ ] Register collections in `src/payload.config.ts` and `src/payload-types.ts`
+- [x] Create `src/collections/MediaAlbums.ts` and `src/collections/MediaItems.ts` enforcing `media` RBAC, public `read` restricted to `published = true AND consentStatus = 'recorded'`, `beforeValidate` HTTP `422` `assertPublishableMedia`, and `afterChange` consent withdrawal purge hook
+- [x] Register collections in `src/payload.config.ts` and `src/payload-types.ts`
 - **Reference:** REQ-1, REQ-2, REQ-3, REQ-6
 - **Files:** `src/collections/MediaAlbums.ts`, `src/collections/MediaItems.ts`, `src/payload.config.ts`, `src/payload-types.ts`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm test` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 3.2: Implement `/api/media/items` and `/api/media/bulk-upload` endpoints
 - [ ] Create `src/media/mediaApiHandlers.ts`, `src/media/bulkUploadHandlers.ts`, `src/app/api/media/items/route.ts`, and `src/app/api/media/bulk-upload/route.ts` enforcing MFA + `media` RBAC, HTTP `422` on consent/alt-text failure, consent withdrawal purge, and resumable bulk batches
