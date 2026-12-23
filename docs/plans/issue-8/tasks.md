@@ -64,11 +64,11 @@
 - **Status:** done
 
 #### Task 3.2: Implement `/api/media/items` and `/api/media/bulk-upload` endpoints
-- [ ] Create `src/media/mediaApiHandlers.ts`, `src/media/bulkUploadHandlers.ts`, `src/app/api/media/items/route.ts`, and `src/app/api/media/bulk-upload/route.ts` enforcing MFA + `media` RBAC, HTTP `422` on consent/alt-text failure, consent withdrawal purge, and resumable bulk batches
+- [x] Create `src/media/mediaApiHandlers.ts`, `src/media/bulkUploadHandlers.ts`, `src/app/api/media/items/route.ts`, and `src/app/api/media/bulk-upload/route.ts` enforcing MFA + `media` RBAC, HTTP `422` on consent/alt-text failure, consent withdrawal purge, and resumable bulk batches
 - **Reference:** REQ-1, REQ-4, REQ-6
 - **Files:** `src/media/mediaApiHandlers.ts`, `src/media/bulkUploadHandlers.ts`, `src/app/api/media/items/route.ts`, `src/app/api/media/bulk-upload/route.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
