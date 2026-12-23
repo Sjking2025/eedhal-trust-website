@@ -1,20 +1,28 @@
 import Link from 'next/link';
+import { HurrySummarySection } from '@/components/tour/HurrySummarySection';
+import { MobileTourBottomBar } from '@/components/tour/MobileTourBottomBar';
+import { ResumeTourBanner } from '@/components/tour/ResumeTourBanner';
 import { SceneMotionController } from '@/components/tour/SceneMotionController';
 import { SiteFooter } from '@/components/tour/SiteFooter';
 import { SiteHeader } from '@/components/tour/SiteHeader';
 import { TourStopSection } from '@/components/tour/TourStopSection';
 import { VisitMapNav } from '@/components/tour/VisitMapNav';
+import { getHurrySummaryData } from '@/tour/hurrySummaryService';
 import { getPublishedTourStops } from '@/tour/tourRepository';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const stops = await getPublishedTourStops();
+  const [stops, hurrySummary] = await Promise.all([
+    getPublishedTourStops(),
+    getHurrySummaryData(),
+  ]);
 
   return (
     <>
-      <SiteHeader visitMapHref="#visit-map" />
+      <SiteHeader visitMapHref="#visit-map" hurryHref="#hurry-summary" />
       <SceneMotionController totalScenes={Math.max(1, stops.length)} />
+      <ResumeTourBanner stops={stops} isHomepage />
 
       <main id="main-content" className="storyboard-main">
         <div
@@ -35,6 +43,8 @@ export default async function HomePage() {
           aria-label="Practical Navigation and Visit Map"
           className="practical-nav-band stack-lg"
         >
+          <HurrySummarySection summary={hurrySummary} />
+
           <VisitMapNav stops={stops} isHomepage />
 
           <div className="container practical-quick-links">
@@ -73,6 +83,7 @@ export default async function HomePage() {
         </section>
       </main>
 
+      <MobileTourBottomBar stops={stops} isHomepage />
       <SiteFooter />
     </>
   );

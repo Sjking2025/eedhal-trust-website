@@ -58,12 +58,12 @@
 **depends_on: Group 2**
 
 #### Task 3.1: Integrate components into pages and add mobile bar / resume / hurry CSS
-- [ ] Update `src/app/(frontend)/globals.css` with `.mobile-tour-bar` (`display: none` desktop, sticky bottom on `<= 768px`, `>= 44×44 px` controls, hidden when `[data-hidden='true']`), `.resume-tour-banner`, and `.hurry-summary-card` using `--emc-*` tokens and reduced-motion safety
-- [ ] Update `src/app/(frontend)/page.tsx` and `src/app/(frontend)/visit/[stop]/page.tsx` to include `ResumeTourBanner`, `HurrySummarySection` (`#hurry-summary`), and `MobileTourBottomBar`
+- [x] Update `src/app/(frontend)/globals.css` with `.mobile-tour-bar` (`display: none` desktop, sticky bottom on `<= 768px`, `>= 44×44 px` controls, mobile footer padding), `.resume-tour-banner`, and `.hurry-summary-card` using `--emc-*` tokens and reduced-motion safety
+- [x] Update `src/app/(frontend)/page.tsx` and `src/app/(frontend)/visit/[stop]/page.tsx` to include `ResumeTourBanner`, `HurrySummarySection` (`#hurry-summary`), and `MobileTourBottomBar`
 - **Reference:** REQ-1, REQ-2, REQ-3
 - **Files:** `src/app/(frontend)/globals.css`, `src/app/(frontend)/page.tsx`, `src/app/(frontend)/visit/[stop]/page.tsx`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
