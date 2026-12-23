@@ -69,6 +69,10 @@ export interface TourStop {
   slug: string;
   order: number;
   title: string;
+  sceneLabel?: string | null;
+  scrollWindowLabel?: string | null;
+  headlineQuote?: string | null;
+  sceneTheme?: ('film' | 'dark' | 'paper' | 'french-green') | null;
   locationLabel: string;
   activitySummary: string;
   costContext: string;

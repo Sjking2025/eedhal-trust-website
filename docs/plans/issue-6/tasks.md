@@ -77,14 +77,15 @@
 **parallel: false**
 **depends_on: Group 3**
 
-#### Task 4.1: Complete `tests/tour.test.ts`, update `tests/routes.test.tsx`, and run full verification
-- [ ] Complete `tests/tour.test.ts` covering happy path (`1..8` stops, Visit Map, `/#accounts-room`, `/visit/courtyard`), edge case (SSR HTML readability without `<script>` tags / JS disabled + fallback stills, unpublishing a stop dynamically re-numbers Visit Map & prev/next links, reduced-motion & `<= 8s` Gate clip bounds), and error case (`/visit/unpublished-stop` invokes `notFound()`, rejecting `videoDurationSeconds > 8` in `TourStops`)
-- [ ] Update `tests/routes.test.tsx` to `await HomePage()` and verify `tour-stops` collection registration
-- [ ] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
+#### Task 4.1: Complete `tests/tour.test.ts`, finalize cinematic storyboard + EMC design system, and run full verification
+- [x] Complete `tests/tour.test.ts` covering happy path (`1..8` stops, `01 / THE BEGINNING`..`08 / THE NEXT CHAPTER` storyboard, Visit Map, `/#accounts-room`, `/visit/courtyard`), edge case (SSR HTML readability without `<script>` tags / JS disabled + fallback stills, unpublishing a stop dynamically re-numbers Visit Map & prev/next links, reduced-motion & `<= 8s` Gate clip bounds, `emc-design-system` tokens), and error case (`/visit/unpublished-stop` invokes `notFound()`, rejecting `videoDurationSeconds > 8` in `TourStops`, `tour-stops` registered in `payload.config.ts`)
+- [x] Upgrade homepage & CMS fields to sticky 8-scene motion-directed documentary (`SceneMotionController`, `CountUpStat`, `sceneMotionRegistry`, `TourStopSection` `storyboard`/`detail` modes, Scene 02 SVG connector & circular mask, Scene 04 French green identity reveal, Scene 05 activity montage, Scene 07 invitation paths) while keeping CMS separate from visual choreography
+- [x] Update `tests/routes.test.tsx` to `await HomePage()` and lazy-load `@payload-config` in `src/auth/staffSessionAdapter.ts` to eliminate circular Payload config imports
+- [x] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
 - **Reference:** REQ-1..REQ-6
-- **Files:** `tests/tour.test.ts`, `tests/routes.test.tsx`
-- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing
-- **Status:** pending
+- **Files:** `tests/tour.test.ts`, `src/tour/*`, `src/collections/TourStops.ts`, `src/payload-types.ts`, `src/components/tour/*`, `src/app/(frontend)/*`, `src/auth/staffSessionAdapter.ts`, `docs/plans/issue-6/design.md`
+- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing (`8` test files, `71/71` tests passed)
+- **Status:** done
 
 ---
 
@@ -102,8 +103,8 @@ Group 4 (Tests & Full Verification, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `npm run build` — zero errors
-- [ ] `npm run lint` — zero errors
-- [ ] `npm test` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-6`) addressed
+- [x] All tasks marked `Status: done`
+- [x] `npm run build` — zero errors
+- [x] `npm run lint` — zero errors
+- [x] `npm test` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-6`) addressed

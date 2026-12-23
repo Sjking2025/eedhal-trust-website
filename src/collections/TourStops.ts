@@ -84,6 +84,29 @@ export const TourStops: CollectionConfig = {
       required: true,
     },
     {
+      name: 'sceneLabel',
+      type: 'text',
+    },
+    {
+      name: 'scrollWindowLabel',
+      type: 'text',
+    },
+    {
+      name: 'headlineQuote',
+      type: 'text',
+    },
+    {
+      name: 'sceneTheme',
+      type: 'select',
+      defaultValue: 'paper',
+      options: [
+        { label: 'Documentary Film Overlay', value: 'film' },
+        { label: 'Dark Charcoal Editorial', value: 'dark' },
+        { label: 'Warm Cream Paper', value: 'paper' },
+        { label: 'French Green Identity', value: 'french-green' },
+      ],
+    },
+    {
       name: 'locationLabel',
       type: 'text',
       required: true,

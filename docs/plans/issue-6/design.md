@@ -2,21 +2,23 @@
 
 ## 1. Architecture Overview
 
-The guided tour subsystem connects CMS editorial publishing with zero-JS resilient App Router rendering:
+The guided tour & cinematic storyboard subsystem connects CMS editorial publishing with zero-JS resilient App Router rendering:
 
 1. **Payload CMS Collection (`src/collections/TourStops.ts`)**:
    - Registers `'tour-stops'` in `src/payload.config.ts` and updates `src/payload-types.ts`.
    - Enforces `Content`/`Administrator` editing permissions (`tour_stops`) and `published = true` public read filtering.
-   - Validates `order` (`1..8`), `slug`, *Place before claim* metadata, `fallbackStillUrl`, and `videoDurationSeconds <= 8`.
+   - Separates CMS content from choreography (`order`, `slug`, `sceneLabel`, `scrollWindowLabel`, `headlineQuote`, `sceneTheme`, *Place before claim* metadata, `fallbackStillUrl`, `videoDurationSeconds <= 8`) so administrators can update copy/media without touching code.
 2. **Tour Domain & Normalization (`src/tour/tourTypes.ts`, `src/tour/tourStopsData.ts`, `src/tour/tourRepository.ts`)**:
-   - Pure function `normalizePublishedTourStops(rawStops)` filters strictly (`published === true && fallbackStillUrl.trim().length > 0`), sorts ascending by `order`, re-computes `stopNumber` (`1..N`) and `totalStops`, and attaches resolved `prevStop` / `nextStop` pointers with zero gaps.
-   - Repository `getPublishedTourStops()` loads from Payload CMS when `DATABASE_URL` is configured (returning normalized CMS rows whenever CMS returns data — or empty if all stops are unpublished in CMS — and falling back to seeded `DEFAULT_TOUR_STOPS` derived from `legacy/data/store.json` when DB is unconfigured/unseeded).
+   - Pure function `normalizePublishedTourStops(rawStops)` filters strictly (`published === true && fallbackStillUrl.trim().length > 0`), sorts ascending by `order`, applies defaults for storyboard themes (`film`, `dark`, `french-green`, `paper`), re-computes `stopNumber` (`1..N`) and `totalStops`, and attaches resolved `prevStop` / `nextStop` pointers with zero gaps.
+   - Repository `getPublishedTourStops()` loads from Payload CMS when `DATABASE_URL` is configured, falling back cleanly to `DEFAULT_TOUR_STOPS` (8 scenes *01 / THE BEGINNING* .. *08 / THE NEXT CHAPTER* mapped 1:1 to `the-gate` .. `the-front-desk`).
 3. **Resilient UI & Routes (`src/components/tour/*`, `src/app/(frontend)/page.tsx`, `src/app/(frontend)/visit/[stop]/page.tsx`)**:
-   - `SiteHeader`: Persistent header across `/` and `/visit/{stop}` with Trust name, Visit Map anchor, `tel:` trust number, `Give` (`/give`), and `/admin` / `/api/health` links.
-   - `VisitMapNav`: Semantic `<nav aria-label="Visit Map">` inside native `<details open>` disclosure (works cleanly with zero JS!) showing only published stops in sequential numbering with both `/#${slug}` deep-link anchor and `/visit/${slug}` route link.
+   - `SiteHeader`: Minimal sticky translucent glass bar with Trust identity, Visit Map anchor, `tel:` trust number, `Give` Split-Arrow CTA (`/give`), and `/admin` / `/api/health` (scroll-driven transparent -> frosted state via `data-scrolled`).
+   - `SceneMotionController`: Single passive scroll choreography driver updating progress indicator (`01 / 08`..`08 / 08`), header scroll state, and per-scene `--scene-p` (`0..1`) progress without firing fragmented listeners.
+   - `CountUpStat`: Viewport-triggered tabular numerals counter (`100+` daily meals, `3,000+` monthly, `4` active pillars, `100%` ledger isolation) for Scene 06.
+   - `sceneMotionRegistry.ts`: Declarative Scene Production Specification records (`SCENE_PRODUCTION_RECORDS`) for all 8 scenes decoupled from CMS copy.
+   - `VisitMapNav`: Semantic `<nav aria-label="Visit Map">` inside native `<details open>` disclosure (works cleanly with zero JS!) placed after the opening storyboard for direct jumping.
    - `GateClip`: Progressive-enhancement `'use client'` video island for *The gate* (`muted`, `loop`, `playsInline`, `IntersectionObserver` off-screen pause, `prefers-reduced-motion` bypass, and `<noscript>` + fallback `<img>` poster).
-   - `TourStopCard`: Renders a full stop section (`id={stop.slug}`) with stop badge (`Stop X of Y`), location label, activity summary, transparent cost context, narrative body, fallback still image, and Previous/Next/CTA navigation.
-   - `/` (`src/app/(frontend)/page.tsx`): Async App Router page rendering the complete 8-stop guided tour + Visit Map + footer (preserving core SSR checks including `Eedhal Trust`, `Sidhalamadaindha Kovilgal Meetka`, `/admin`, `/api/health`).
+   - `TourStopSection`: Supports `storyboard` mode (full-bleed sticky documentary scenes on `/`, including French Green identity band & Scene 05 activity montage) and `detail` mode (`/visit/{stop}` standalone view with Previous/Next links).
    - `/visit/[stop]` (`src/app/(frontend)/visit/[stop]/page.tsx`): Standalone dynamic route calling `notFound()` (HTTP `404`) when unpublished or unknown.
 
 ---

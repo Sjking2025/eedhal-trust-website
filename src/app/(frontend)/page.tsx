@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SceneMotionController } from '@/components/tour/SceneMotionController';
 import { SiteFooter } from '@/components/tour/SiteFooter';
 import { SiteHeader } from '@/components/tour/SiteHeader';
 import { TourStopSection } from '@/components/tour/TourStopSection';
@@ -9,60 +10,67 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const stops = await getPublishedTourStops();
-  const firstStop = stops[0];
 
   return (
     <>
       <SiteHeader visitMapHref="#visit-map" />
+      <SceneMotionController totalScenes={Math.max(1, stops.length)} />
 
-      <main id="main-content" className="container stack-lg">
-        <section
-          className="hero emc-dot-grid stack-md"
-          aria-labelledby="trust-heading"
+      <main id="main-content" className="storyboard-main">
+        <div
+          className="storyboard-track"
+          aria-label="Eedhal Arakkattalai 8-Scene Documentary Tour"
         >
-          <span className="emc-eyebrow">
-            <span className="emc-eyebrow-dot" aria-hidden="true" />
-            <span className="emc-mark">Sidhalamadaindha Kovilgal Meetka</span>{' '}
-            &bull; Daily Annadhanam (<span className="tabular-nums">100+</span>{' '}
-            People)
-          </span>
-          <h1 id="trust-heading">
-            <span className="hero-dim-line">
-              {stops.length}-stop guided campus walk
-            </span>
-            <span>From The gate to The front desk</span>
-          </h1>
-          <p className="lead">
-            Eedhal Trust rescues ancient dilapidated village temples
-            (Sidhalamadaindha Kovilgal Meetka) and serves freshly cooked Daily
-            Annadhanam to over 100 people every day. Read every stop below in
-            sequence or jump straight from the Visit Map.
-          </p>
-          <div className="actions">
-            {firstStop ? (
-              <a
-                href={`#${firstStop.slug}`}
-                className="btn btn-primary btn-split"
-              >
-                <span>Begin at Stop 1: {firstStop.title}</span>
+          {stops.map((stop) => (
+            <TourStopSection
+              key={stop.slug}
+              stop={stop}
+              layoutVariant="storyboard"
+              headingLevel={stop.stopNumber === 1 ? 'h1' : 'h2'}
+            />
+          ))}
+        </div>
+
+        <section
+          aria-label="Practical Navigation and Visit Map"
+          className="practical-nav-band stack-lg"
+        >
+          <VisitMapNav stops={stops} isHomepage />
+
+          <div className="container practical-quick-links">
+            <div className="practical-quick-copy">
+              <span className="emc-eyebrow">
+                <span className="emc-eyebrow-dot" aria-hidden="true" />
+                PRACTICAL TRUST NAVIGATION
+              </span>
+              <h2>Explore directly without scrolling the film</h2>
+              <p>
+                Jump straight to verified trust activities, audited accounts,
+                public documents, and donation support.
+              </p>
+            </div>
+            <div className="actions">
+              <Link href="/give" className="btn btn-primary btn-split">
+                <span>Donate Now</span>
                 <span className="btn-arrow-chip" aria-hidden="true">
                   &rarr;
                 </span>
-              </a>
-            ) : null}
-            <Link href="/give" className="btn btn-secondary">
-              Support Daily Seva
-            </Link>
+              </Link>
+              <Link href="/work" className="btn btn-secondary">
+                Activities
+              </Link>
+              <Link href="/gallery" className="btn btn-secondary">
+                Gallery
+              </Link>
+              <Link href="/accounts" className="btn btn-secondary">
+                Accounts
+              </Link>
+              <Link href="/contact" className="btn btn-secondary">
+                Contact
+              </Link>
+            </div>
           </div>
         </section>
-
-        <VisitMapNav stops={stops} isHomepage />
-
-        <div className="tour-stop-list" aria-label="Guided Campus Tour Stops">
-          {stops.map((stop) => (
-            <TourStopSection key={stop.slug} stop={stop} headingLevel="h2" />
-          ))}
-        </div>
       </main>
 
       <SiteFooter />

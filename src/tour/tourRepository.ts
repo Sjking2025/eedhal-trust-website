@@ -9,10 +9,28 @@ export interface TourRepositoryOptions {
 }
 
 function mapCmsDocToRawStop(doc: Record<string, unknown>): RawTourStop {
+  const theme = doc.sceneTheme;
+  const validTheme =
+    theme === 'film' ||
+    theme === 'dark' ||
+    theme === 'paper' ||
+    theme === 'french-green'
+      ? theme
+      : undefined;
+
   return {
     slug: String(doc.slug ?? ''),
     order: Number(doc.order ?? 999),
     title: String(doc.title ?? ''),
+    sceneLabel:
+      typeof doc.sceneLabel === 'string' ? doc.sceneLabel : undefined,
+    scrollWindowLabel:
+      typeof doc.scrollWindowLabel === 'string'
+        ? doc.scrollWindowLabel
+        : undefined,
+    headlineQuote:
+      typeof doc.headlineQuote === 'string' ? doc.headlineQuote : undefined,
+    sceneTheme: validTheme,
     locationLabel: String(doc.locationLabel ?? ''),
     activitySummary: String(doc.activitySummary ?? ''),
     costContext: String(doc.costContext ?? ''),

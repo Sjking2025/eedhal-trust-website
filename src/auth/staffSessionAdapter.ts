@@ -1,6 +1,5 @@
 import { getPayload } from 'payload';
 import { Pool } from 'pg';
-import config from '@payload-config';
 import type { LedgerQueryClient } from '@/db/ledgerService';
 import { assertDatabaseUrlConfigured } from '@/lib/env';
 import { isStaffRole } from './rbac';
@@ -45,6 +44,7 @@ export async function resolveStaffSessionFromRequest(
     return verifier(request);
   }
 
+  const { default: config } = await import('@payload-config');
   const payload = await getPayload({ config });
   const authResult = await payload.auth({ headers: request.headers });
   const rawUser = authResult.user as PayloadAuthUser | null | undefined;

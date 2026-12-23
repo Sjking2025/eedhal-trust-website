@@ -5,13 +5,13 @@ export interface VisitMapNavProps {
   stops: readonly PublishedTourStop[];
   /** Highlights the current stop slug when rendered inside `/visit/{stop}`. */
   activeSlug?: string;
-  /** True when rendered on `/` so `#slug` jumps directly to homepage sections. */
+  /** True when rendered on `/` so `#slug` jumps directly to homepage scenes. */
   isHomepage?: boolean;
 }
 
 /**
  * Progressive-enhancement Visit Map built on native `<details>` + `<nav>` so all
- * published stops remain inspectable and navigable even when JavaScript is disabled.
+ * published scenes remain inspectable and navigable even when JavaScript is disabled.
  */
 export function VisitMapNav({
   stops,
@@ -22,7 +22,7 @@ export function VisitMapNav({
     <section
       id="visit-map"
       aria-labelledby="visit-map-heading"
-      className="visit-map-section"
+      className="container visit-map-section"
     >
       <details open className="visit-map-disclosure">
         <summary id="visit-map-heading" className="visit-map-summary">
@@ -30,7 +30,9 @@ export function VisitMapNav({
             Visit Map ({stops.length} published{' '}
             {stops.length === 1 ? 'stop' : 'stops'})
           </span>
-          <span className="visit-map-hint">Jump in page or open stop page</span>
+          <span className="visit-map-hint">
+            Practical index &bull; Jump directly to any scene or open stop page
+          </span>
         </summary>
 
         <nav aria-label="Visit Map" className="visit-map-nav">
@@ -52,7 +54,8 @@ export function VisitMapNav({
                     className={`visit-map-item${isActive ? ' visit-map-item-active' : ''}`}
                   >
                     <span className="visit-map-num">
-                      {stop.stopNumber} / {stop.totalStops}
+                      {stop.stopNumber} / {stop.totalStops} &bull;{' '}
+                      {stop.sceneLabel}
                     </span>
                     <div className="visit-map-meta">
                       <a href={sectionHref} className="visit-map-anchor">

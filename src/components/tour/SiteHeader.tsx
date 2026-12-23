@@ -6,7 +6,8 @@ export interface SiteHeaderProps {
 }
 
 /**
- * Persistent translucent site header implementing EMC floating pill links and Split-Arrow Give CTA.
+ * Minimal translucent floating header built with EMC capsule links and Split-Arrow Give CTA
+ * so the opening film frame stays open and unobstructed.
  */
 export function SiteHeader({ visitMapHref = '#visit-map' }: SiteHeaderProps) {
   return (
@@ -15,16 +16,20 @@ export function SiteHeader({ visitMapHref = '#visit-map' }: SiteHeaderProps) {
         Skip to main content
       </a>
 
-      <header className="site-header">
+      <header
+        className="site-header"
+        data-site-header
+        data-scrolled="false"
+      >
         <div className="container header-inner">
           <Link href="/" className="brand-group">
             <span className="brand-mark" aria-hidden="true">
-              ET
+              EA
             </span>
             <span>
               <strong className="brand-title">Eedhal Trust</strong>
               <span className="brand-subtitle">
-                Sidhalamadaindha Kovilgal Meetka &bull; Daily Annadhanam
+                Eedhal Arakkattalai &bull; Sidhalamadaindha Kovilgal Meetka
               </span>
             </span>
           </Link>
