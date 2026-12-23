@@ -78,20 +78,20 @@
 **depends_on: Group 3**
 
 #### Task 4.1: Create gallery repository & UI components (`src/media/galleryRepository.ts`, `src/components/gallery/*`)
-- [ ] Create `src/media/galleryRepository.ts` with CMS + seeded authentic albums/photos/videos strictly filtered by `published === true && consentStatus === 'recorded' && altText.trim().length > 0`
-- [ ] Create `AccessibleLightbox.tsx` (keyboard Arrows, Escape, swipe gestures, shareable `?photo=` links), `PrivacyVideoCard.tsx` (tap-to-load `youtube-nocookie.com` & `<= 3 MB` captioned local clips), and `AlbumGalleryView.tsx`
+- [x] Create `src/media/galleryRepository.ts` with CMS + seeded authentic albums/photos/videos strictly filtered by `published === true && consentStatus === 'recorded' && altText.trim().length > 0`
+- [x] Create `AccessibleLightbox.tsx` (keyboard Arrows, Escape, swipe gestures, shareable `?photo=` links), `PrivacyVideoCard.tsx` (tap-to-load `youtube-nocookie.com` & `<= 3 MB` captioned local clips), and `AlbumGalleryView.tsx`
 - **Reference:** REQ-1, REQ-3, REQ-5
 - **Files:** `src/media/galleryRepository.ts`, `src/components/gallery/AccessibleLightbox.tsx`, `src/components/gallery/PrivacyVideoCard.tsx`, `src/components/gallery/AlbumGalleryView.tsx`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 4.2: Implement `/gallery`, `/gallery/[album]`, and `/videos` routes + gallery styles
-- [ ] Create `src/app/(frontend)/gallery/page.tsx`, `src/app/(frontend)/gallery/[album]/page.tsx` (`notFound()` for unknown albums), and `src/app/(frontend)/videos/page.tsx`
-- [ ] Update `src/app/(frontend)/globals.css` with responsive gallery grid, lightbox overlay, and tap-to-load video styles using `--emc-*` tokens and `>= 44×44 px` controls
+- [x] Create `src/app/(frontend)/gallery/page.tsx`, `src/app/(frontend)/gallery/[album]/page.tsx` (`notFound()` for unknown albums), and `src/app/(frontend)/videos/page.tsx`
+- [x] Update `src/app/(frontend)/globals.css` with responsive gallery grid, lightbox overlay, and tap-to-load video styles using `--emc-*` tokens and `>= 44×44 px` controls
 - **Reference:** REQ-3, REQ-5
 - **Files:** `src/app/(frontend)/gallery/page.tsx`, `src/app/(frontend)/gallery/[album]/page.tsx`, `src/app/(frontend)/videos/page.tsx`, `src/app/(frontend)/globals.css`
 - **Verification:** `npx tsc --noEmit`, `npm run lint`, and `npm run build` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
