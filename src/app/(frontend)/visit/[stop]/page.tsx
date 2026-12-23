@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { MobileTourBottomBar } from '@/components/tour/MobileTourBottomBar';
+import { ResumeTourBanner } from '@/components/tour/ResumeTourBanner';
 import { SiteFooter } from '@/components/tour/SiteFooter';
 import { SiteHeader } from '@/components/tour/SiteHeader';
 import { TourStopSection } from '@/components/tour/TourStopSection';
@@ -45,7 +47,12 @@ export default async function VisitStopPage({ params }: VisitStopPageProps) {
 
   return (
     <>
-      <SiteHeader visitMapHref="/#visit-map" />
+      <SiteHeader visitMapHref="/#visit-map" hurryHref="/#hurry-summary" />
+      <ResumeTourBanner
+        stops={stops}
+        activeSlug={currentStop.slug}
+        isHomepage={false}
+      />
 
       <main id="main-content" className="container stack-lg">
         <div className="actions" aria-label="Breadcrumb">
@@ -67,6 +74,11 @@ export default async function VisitStopPage({ params }: VisitStopPageProps) {
         />
       </main>
 
+      <MobileTourBottomBar
+        stops={stops}
+        activeSlug={currentStop.slug}
+        isHomepage={false}
+      />
       <SiteFooter />
     </>
   );
