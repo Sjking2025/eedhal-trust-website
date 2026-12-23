@@ -51,8 +51,9 @@ describe('App Router and Payload CMS routes', () => {
       expect(Number.isNaN(Date.parse(payload.timestamp))).toBe(false);
     });
 
-    it('REQ-4: should server-render public homepage HTML without client-side JavaScript', () => {
-      const html = renderToStaticMarkup(<HomePage />);
+    it('REQ-4: should server-render public homepage HTML without client-side JavaScript', async () => {
+      const element = await HomePage();
+      const html = renderToStaticMarkup(element);
 
       expect(html).toContain('Eedhal Trust');
       expect(html).toContain('Sidhalamadaindha Kovilgal Meetka');

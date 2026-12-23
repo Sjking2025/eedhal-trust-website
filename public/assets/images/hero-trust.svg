@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Sidhalamadaindha Kovilgal restoration and daily Annadhanam community illustration">
+  <defs>
+    <linearGradient id="skyT" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCEEE1"/>
+      <stop offset="55%" stop-color="#F7EBD1"/>
+      <stop offset="100%" stop-color="#FBD9A4"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76B389"/>
+      <stop offset="100%" stop-color="#43805B"/>
+    </linearGradient>
+    <radialGradient id="sunrise" cx="0.72" cy="0.22" r="0.34">
+      <stop offset="0%" stop-color="#FFF9DF" stop-opacity="0.96"/>
+      <stop offset="60%" stop-color="#F6C358" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F6C358" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#skyT)"/>
+  <circle cx="690" cy="120" r="210" fill="url(#sunrise)"/>
+  <circle cx="690" cy="120" r="50" fill="#F8CA5C"/>
+
+  <!-- Rolling French Green Grounds -->
+  <path d="M0 375 Q240 330 500 370 T960 345 L960 540 L0 540 Z" fill="#8DC39D"/>
+  <path d="M0 415 Q320 385 640 420 T960 395 L960 540 L0 540 Z" fill="url(#meadow)"/>
+
+  <!-- Sacred Temple Gopuram & Mandapam being restored -->
+  <g transform="translate(105, 115)">
+    <!-- Base Mandapam -->
+    <rect x="45" y="215" width="270" height="105" rx="6" fill="#E8D8BE" stroke="#5C442B" stroke-width="3"/>
+    <rect x="65" y="232" width="32" height="88" fill="#D5BC96"/>
+    <rect x="263" y="232" width="32" height="88" fill="#D5BC96"/>
+    <!-- Sanctum Doorway -->
+    <path d="M148 320 L148 250 Q180 225 212 250 L212 320 Z" fill="#7D4E2D" stroke="#5C442B" stroke-width="3"/>
+    <!-- Warm Oil Lamp Glow inside -->
+    <circle cx="180" cy="285" r="14" fill="#FBBF24"/>
+    <path d="M180 264 Q187 276 180 284 Q173 276 180 264 Z" fill="#F97316"/>
+
+    <!-- Tiered Gopuram -->
+    <polygon points="68,215 92,162 268,162 292,215" fill="#E3976B" stroke="#5C442B" stroke-width="3"/>
+    <polygon points="94,162 114,114 246,114 266,162" fill="#ECAC7D" stroke="#5C442B" stroke-width="3"/>
+    <polygon points="118,114 136,72 224,72 242,114" fill="#F3C08E" stroke="#5C442B" stroke-width="3"/>
+    <rect x="142" y="54" width="76" height="18" rx="9" fill="#E76F51" stroke="#5C442B" stroke-width="2.5"/>
+    <!-- Kalasam Finials -->
+    <line x1="156" y1="54" x2="156" y2="34" stroke="#B45309" stroke-width="4"/>
+    <circle cx="156" cy="32" r="5" fill="#FBBF24"/>
+    <line x1="180" y1="54" x2="180" y2="28" stroke="#B45309" stroke-width="4"/>
+    <circle cx="180" cy="25" r="6" fill="#FBBF24"/>
+    <line x1="204" y1="54" x2="204" y2="34" stroke="#B45309" stroke-width="4"/>
+    <circle cx="204" cy="32" r="5" fill="#FBBF24"/>
+  </g>
+
+  <!-- Coconut Palms & Temple Trees -->
+  <g transform="translate(765, 165)">
+    <path d="M55 245 Q42 150 62 75" stroke="#6B4C35" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M62 75 Q18 52 0 88" stroke="#2E7D52" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M62 75 Q102 45 128 82" stroke="#3B9362" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M62 75 Q52 25 88 22" stroke="#4BAE77" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Daily Annadhanam Community Meal Circle -->
+  <g transform="translate(465, 330)">
+    <rect x="20" y="95" width="290" height="44" rx="22" fill="#FFFDF7" stroke="#2D5A42" stroke-width="2.5"/>
+    <!-- Banana Leaves with Sacred Meals -->
+    <ellipse cx="82" cy="117" rx="34" ry="12" fill="#4ADE80" stroke="#166534" stroke-width="2"/>
+    <circle cx="76" cy="116" r="6" fill="#FFFBEB"/>
+    <circle cx="92" cy="116" r="5" fill="#F59E0B"/>
+
+    <ellipse cx="165" cy="117" rx="34" ry="12" fill="#4ADE80" stroke="#166534" stroke-width="2"/>
+    <circle cx="159" cy="116" r="6" fill="#FFFBEB"/>
+    <circle cx="175" cy="116" r="5" fill="#E76F51"/>
+
+    <ellipse cx="248" cy="117" rx="34" ry="12" fill="#4ADE80" stroke="#166534" stroke-width="2"/>
+    <circle cx="242" cy="116" r="6" fill="#FFFBEB"/>
+    <circle cx="258" cy="116" r="5" fill="#F59E0B"/>
+
+    <!-- Annadhanam Brass Vessel -->
+    <path d="M325 75 L375 75 L368 122 Q350 132 332 122 Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.5"/>
+    <ellipse cx="350" cy="75" rx="25" ry="7" fill="#FDE68A" stroke="#78350F" stroke-width="2"/>
+  </g>
+</svg>

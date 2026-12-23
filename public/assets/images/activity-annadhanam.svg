@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Daily Annadhanam for 100 People illustration">
+  <defs>
+    <linearGradient id="bgAnna" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5D9"/>
+      <stop offset="100%" stop-color="#DDF0E3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgAnna)"/>
+  <circle cx="155" cy="120" r="68" fill="#F9CF6B" opacity="0.6"/>
+
+  <!-- Warm Dining Table / Mat -->
+  <rect x="95" y="340" width="610" height="175" rx="28" fill="#FFFDF8" stroke="#2D5A42" stroke-width="5"/>
+
+  <!-- Traditional Banana Leaf Platter -->
+  <path d="M165 425 Q240 355 420 365 Q585 375 635 425 Q570 490 400 485 Q225 480 165 425 Z" fill="#34A853" stroke="#14532D" stroke-width="4"/>
+  <line x1="180" y1="425" x2="620" y2="425" stroke="#86EFAC" stroke-width="4"/>
+
+  <!-- Meal Items on Leaf -->
+  <circle cx="385" cy="438" r="46" fill="#FFFFFF"/>
+  <circle cx="385" cy="438" r="18" fill="#F59E0B"/>
+  <circle cx="290" cy="396" r="24" fill="#E76F51"/>
+  <circle cx="360" cy="392" r="22" fill="#FBBF24"/>
+  <circle cx="430" cy="394" r="22" fill="#2A9D8F"/>
+  <circle cx="505" cy="402" r="24" fill="#F97316"/>
+  <circle cx="535" cy="450" r="20" fill="#FDE68A"/>
+
+  <!-- Sacred Brass Annadhanam Pot & Ladle -->
+  <g transform="translate(275, 110)">
+    <path d="M55 75 L195 75 L180 175 Q125 200 70 175 Z" fill="#E9A825" stroke="#78350F" stroke-width="4"/>
+    <ellipse cx="125" cy="75" rx="70" ry="16" fill="#FDE68A" stroke="#78350F" stroke-width="4"/>
+    <!-- Rising Steam -->
+    <path d="M95 48 Q82 28 95 10" fill="none" stroke="#E76F51" stroke-width="5" stroke-linecap="round"/>
+    <path d="M125 45 Q112 22 125 4" fill="none" stroke="#4B8B6B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M155 48 Q142 28 155 10" fill="none" stroke="#E76F51" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
