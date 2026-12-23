@@ -35,18 +35,18 @@
 **depends_on: Group 1**
 
 #### Task 2.1: Implement resumable 100-photo bulk upload manager (`src/media/bulkUploadSession.ts`)
-- [ ] Create `src/media/bulkUploadSession.ts` supporting up to `100` photos (`<= 25 MB` each), `clientItemId` idempotency, interruption resumption with zero lost/duplicated items, and session progress snapshots
+- [x] Create `src/media/bulkUploadSession.ts` supporting up to `100` photos (`<= 25 MB` each), `clientItemId` idempotency, interruption resumption with zero lost/duplicated items, and session progress snapshots
 - **Reference:** REQ-4
 - **Files:** `src/media/bulkUploadSession.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 2.2: Implement 1-hour consent withdrawal purge (`src/media/consentPurgeService.ts`)
-- [ ] Create `src/media/consentPurgeService.ts` unpublishing withdrawn items, purging S3 keys, triggering Next.js `revalidatePath` on `/gallery`, `/gallery/{album}`, and `/videos`, and scheduling a `'media_consent_purge'` job in `ledger.background_jobs` within the `60`-minute SLA
+- [x] Create `src/media/consentPurgeService.ts` unpublishing withdrawn items, purging S3 keys, triggering Next.js `revalidatePath` on `/gallery`, `/gallery/{album}`, and `/videos`, and scheduling a `'media_consent_purge'` job in `ledger.background_jobs` within the `60`-minute SLA
 - **Reference:** REQ-6
 - **Files:** `src/media/consentPurgeService.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
