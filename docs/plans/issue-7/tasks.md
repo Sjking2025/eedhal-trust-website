@@ -73,12 +73,12 @@
 **depends_on: Group 3**
 
 #### Task 4.1: Complete `tests/hurryAndMobileNav.test.ts` and run full verification
-- [ ] Create and implement `tests/hurryAndMobileNav.test.ts` covering happy path (`Save Stop 3` -> reload within 30d -> `"Continue from the work rooms"`, `I am in a hurry` registrations & latest ledger entry), edge cases (expired `> 30d` timestamp clears cleanly without showing banner, hiding mobile bar on `/give` & open input keyboard, dynamic stop resolution), and error case (corrupted JSON resets gracefully without throwing runtime errors)
-- [ ] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
+- [x] Create and implement `tests/hurryAndMobileNav.test.ts` covering happy path (`Save Stop 3` -> reload within 30d -> `"Continue from the work rooms"`, `I am in a hurry` registrations & latest ledger entry), edge cases (expired `> 30d` timestamp clears cleanly without showing banner, hiding mobile bar on `/give` & open input keyboard, dynamic stop resolution), and error case (corrupted JSON resets gracefully without throwing runtime errors)
+- [x] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
 - **Reference:** REQ-1, REQ-2, REQ-3
 - **Files:** `tests/hurryAndMobileNav.test.ts`
-- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing
-- **Status:** pending
+- **Verification:** All 4 verification commands exit `0` with all unit/integration tests passing (`9` test files, `79/79` tests passed)
+- **Status:** done
 
 ---
 
@@ -96,8 +96,8 @@ Group 4 (Tests & Full Verification, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `npm run build` — zero errors
-- [ ] `npm run lint` — zero errors
-- [ ] `npm test` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-3`) addressed
+- [x] All tasks marked `Status: done`
+- [x] `npm run build` — zero errors
+- [x] `npm run lint` — zero errors
+- [x] `npm test` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-3`) addressed
