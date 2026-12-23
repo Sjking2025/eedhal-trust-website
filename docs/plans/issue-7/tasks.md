@@ -13,19 +13,19 @@
 **depends_on: none**
 
 #### Task 1.1: Implement 30-day resume storage (`src/tour/tourResumeStorage.ts`) and mobile bar helpers (`src/tour/mobileBarState.ts`)
-- [ ] Create `src/tour/tourResumeStorage.ts` exporting `TOUR_RESUME_STORAGE_KEY`, `TOUR_RESUME_TTL_DAYS = 30`, `TOUR_RESUME_TTL_MS`, `TourResumeState`, `saveTourResumeState`, `readTourResumeState`, and `clearTourResumeState` (handling >30d expiry and corrupted JSON gracefully without runtime errors)
-- [ ] Create `src/tour/mobileBarState.ts` exporting `shouldHideMobileBar` (`/give` + keyboard open detection) and `resolveMobileBarStop`
+- [x] Create `src/tour/tourResumeStorage.ts` exporting `TOUR_RESUME_STORAGE_KEY`, `TOUR_RESUME_TTL_DAYS = 30`, `TOUR_RESUME_TTL_MS`, `TourResumeState`, `saveTourResumeState`, `readTourResumeState`, and `clearTourResumeState` (handling >30d expiry and corrupted JSON gracefully without runtime errors)
+- [x] Create `src/tour/mobileBarState.ts` exporting `shouldHideMobileBar` (`/give` + keyboard open detection) and `resolveMobileBarStop`
 - **Reference:** REQ-1, REQ-3
 - **Files:** `src/tour/tourResumeStorage.ts`, `src/tour/mobileBarState.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 #### Task 1.2: Implement `src/tour/hurrySummaryService.ts`
-- [ ] Create `src/tour/hurrySummaryService.ts` exporting `HurrySummaryData`, `LedgerEntrySummary`, and `getHurrySummaryData` querying latest posted entry from `ledger.ledger_entries` when DB is active with safe fallback when unconfigured/empty
+- [x] Create `src/tour/hurrySummaryService.ts` exporting `HurrySummaryData`, `LedgerEntrySummary`, and `getHurrySummaryData` querying latest posted entry from `ledger.ledger_entries` when DB is active with safe fallback when unconfigured/empty
 - **Reference:** REQ-2
 - **Files:** `src/tour/hurrySummaryService.ts`
 - **Verification:** `npx tsc --noEmit` and `npm run lint` exit `0`
-- **Status:** pending
+- **Status:** done
 
 ---
 
