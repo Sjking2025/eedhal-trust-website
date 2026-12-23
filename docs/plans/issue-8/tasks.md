@@ -101,12 +101,12 @@
 **depends_on: Group 4**
 
 #### Task 5.1: Complete `tests/mediaGallery.test.ts` and run full verification
-- [ ] Complete `tests/mediaGallery.test.ts` testing all `AC-1`..`AC-3` & Test Checklist items (`400/800/1200/2000` AVIF/WebP focal-point transforms with zero EXIF, HTTP `422` missing alt-text / unrecorded consent block in Admin + API, interrupted 100-photo batch resume with 0 loss, `/gallery` lightbox + shareable link + `/videos` tap-to-load `youtube-nocookie.com` & `<= 3 MB` clip cap, and 1-hour consent withdrawal purge)
-- [ ] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
+- [x] Complete `tests/mediaGallery.test.ts` testing all `AC-1`..`AC-3` & Test Checklist items (`400/800/1200/2000` AVIF/WebP focal-point transforms with zero EXIF, HTTP `422` missing alt-text / unrecorded consent block in Admin + API, interrupted 100-photo batch resume with 0 loss, `/gallery` lightbox + shareable link + `/videos` tap-to-load `youtube-nocookie.com` & `<= 3 MB` clip cap, and 1-hour consent withdrawal purge)
+- [x] Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm test`
 - **Reference:** REQ-1..REQ-6
 - **Files:** `tests/mediaGallery.test.ts`
-- **Verification:** All 4 verification commands exit `0` with zero failures
-- **Status:** pending
+- **Verification:** All 4 verification commands exit `0` with zero failures (`10` test files, `89/89` tests passed)
+- **Status:** done
 
 ---
 
@@ -126,8 +126,8 @@ Group 5 (Media Gallery Tests & Full Verification, parallel: false)
 
 ## Definition of Done
 
-- [ ] All tasks marked `Status: done`
-- [ ] `npm run build` — zero errors
-- [ ] `npm run lint` — zero errors
-- [ ] `npm test` — all pass
-- [ ] All REQ-IDs (`REQ-1`..`REQ-6`) addressed
+- [x] All tasks marked `Status: done`
+- [x] `npm run build` — zero errors
+- [x] `npm run lint` — zero errors
+- [x] `npm test` — all pass
+- [x] All REQ-IDs (`REQ-1`..`REQ-6`) addressed
